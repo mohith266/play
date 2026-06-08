@@ -35,7 +35,7 @@ export async function connectToBrowser(playwright: Playwright, params: ConnectOp
     exposeNetwork: params.exposeNetwork,
     slowMo: params.slowMo,
     timeout: params.timeout || 0,
-    signal: (params as { signal?: AbortSignal }).signal,
+    signal: undefined,
   };
   if ((params as any).__testHookRedirectPortForwarding)
     connectParams.socksProxyRedirectPortForTest = (params as any).__testHookRedirectPortForwarding;

@@ -172,7 +172,7 @@ export class BrowserType extends ChannelOwner<channels.BrowserTypeChannel> imple
       isLocal: params.isLocal,
       noDefaults: params.noDefaults,
       artifactsDir: params.artifactsDir,
-      signal: (params as { signal?: AbortSignal }).signal,
+      signal: undefined,
     });
     return await this._browserFromConnectResult(result);
   }
@@ -191,7 +191,7 @@ export class BrowserType extends ChannelOwner<channels.BrowserTypeChannel> imple
     const result = await this._channel.connectToWorker({
       endpoint,
       timeout: new TimeoutSettings(this._platform).timeout(options),
-      signal: (options as { signal?: AbortSignal }).signal,
+      signal: undefined,
     });
     return Worker.from(result.worker);
   }
