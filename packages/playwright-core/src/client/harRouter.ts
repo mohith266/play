@@ -29,7 +29,7 @@ export class HarRouter {
   private _options: { urlMatch?: URLMatch; baseURL?: string; };
 
   static async create(localUtils: LocalUtils, file: string, notFoundAction: HarNotFoundAction, options: { urlMatch?: URLMatch }): Promise<HarRouter> {
-    const { harId, error } = await localUtils.harOpen({ file });
+    const { harId, error } = await localUtils.harOpen({ file, signal: undefined });
     if (error)
       throw new Error(error);
     return new HarRouter(localUtils, harId!, notFoundAction, options);
@@ -51,7 +51,8 @@ export class HarRouter {
       method: request.method(),
       headers: (await request.headersArray()),
       postData: request.postDataBuffer() || undefined,
-      isNavigationRequest: request.isNavigationRequest()
+      isNavigationRequest: request.isNavigationRequest(),
+      signal: undefined
     });
 
     if (response.action === 'redirect') {
@@ -120,6 +121,6 @@ export class HarRouter {
   }
 
   dispose() {
-    this._localUtils.harClose({ harId: this._harId }).catch(() => {});
+    this._localUtils.harClose({ harId: this._harId, signal: undefined }).catch(() => {});
   }
 }

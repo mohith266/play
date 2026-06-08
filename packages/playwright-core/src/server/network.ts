@@ -385,7 +385,7 @@ export class Route extends SdkObject {
     this._endHandling();
   }
 
-  async fulfill(overrides: channels.RouteFulfillParams) {
+  async fulfill(overrides: Omit<channels.RouteFulfillParams, 'signal'>) {
     this._startHandling();
     let body = overrides.body;
     let isBase64 = overrides.isBase64 || false;
@@ -432,7 +432,7 @@ export class Route extends SdkObject {
     headers.push({ name: 'vary', value: 'Origin' });
   }
 
-  async continue(overrides: channels.RouteContinueParams) {
+  async continue(overrides: Omit<channels.RouteContinueParams, 'signal'>) {
     if (overrides.url) {
       const newUrl = new URL(overrides.url);
       const oldUrl = new URL(this._request.url());

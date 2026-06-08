@@ -2073,8 +2073,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -2149,8 +2152,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -2264,8 +2270,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -2411,8 +2420,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -2490,8 +2502,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -2546,8 +2561,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -2753,8 +2771,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -2789,8 +2810,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -2874,8 +2898,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3230,8 +3257,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3268,8 +3298,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3333,8 +3366,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3422,8 +3458,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3463,8 +3502,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3496,8 +3538,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3534,8 +3579,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3567,8 +3615,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3606,8 +3657,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3640,8 +3694,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -3673,8 +3730,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4075,8 +4135,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4105,8 +4168,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4419,8 +4485,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4493,8 +4562,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4529,8 +4601,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4660,8 +4735,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4778,8 +4856,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4820,8 +4901,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4878,8 +4962,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -4950,8 +5037,11 @@ export interface Page {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -5270,7 +5360,9 @@ export interface Page {
      * Allows to cancel the waiting using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
      * waiting will be aborted and the operation will throw an error. Note that providing a signal does not disable the
-     * default timeout; pass `timeout: 0` to disable the timeout entirely.
+     * default timeout, which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout);
+     * pass `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -5315,7 +5407,9 @@ export interface Page {
      * Allows to cancel the waiting using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
      * waiting will be aborted and the operation will throw an error. Note that providing a signal does not disable the
-     * default timeout; pass `timeout: 0` to disable the timeout entirely.
+     * default timeout, which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout);
+     * pass `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -5376,7 +5470,9 @@ export interface Page {
      * Allows to cancel the waiting using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
      * waiting will be aborted and the operation will throw an error. Note that providing a signal does not disable the
-     * default timeout; pass `timeout: 0` to disable the timeout entirely.
+     * default timeout, which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout);
+     * pass `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -5420,7 +5516,9 @@ export interface Page {
      * Allows to cancel the waiting using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
      * waiting will be aborted and the operation will throw an error. Note that providing a signal does not disable the
-     * default timeout; pass `timeout: 0` to disable the timeout entirely.
+     * default timeout, which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout);
+     * pass `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -5474,7 +5572,9 @@ export interface Page {
      * Allows to cancel the waiting using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
      * waiting will be aborted and the operation will throw an error. Note that providing a signal does not disable the
-     * default timeout; pass `timeout: 0` to disable the timeout entirely.
+     * default timeout, which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout);
+     * pass `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -6479,8 +6579,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -6583,8 +6686,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -6687,8 +6793,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -6766,8 +6875,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -6808,8 +6920,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -6896,8 +7011,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -6932,8 +7050,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7005,8 +7126,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7385,8 +7509,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7469,8 +7596,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7510,8 +7640,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7543,8 +7676,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7581,8 +7717,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7614,8 +7753,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7653,8 +7795,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7687,8 +7832,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7717,8 +7865,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -7906,8 +8057,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8009,8 +8163,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8083,8 +8240,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8119,8 +8279,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8203,8 +8366,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8282,8 +8448,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8324,8 +8493,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8382,8 +8554,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8454,8 +8629,11 @@ export interface Frame {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8515,7 +8693,9 @@ export interface Frame {
      * Allows to cancel the waiting using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
      * waiting will be aborted and the operation will throw an error. Note that providing a signal does not disable the
-     * default timeout; pass `timeout: 0` to disable the timeout entirely.
+     * default timeout, which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout);
+     * pass `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8559,7 +8739,9 @@ export interface Frame {
      * Allows to cancel the waiting using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
      * waiting will be aborted and the operation will throw an error. Note that providing a signal does not disable the
-     * default timeout; pass `timeout: 0` to disable the timeout entirely.
+     * default timeout, which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout);
+     * pass `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -8625,7 +8807,9 @@ export interface Frame {
      * Allows to cancel the waiting using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
      * waiting will be aborted and the operation will throw an error. Note that providing a signal does not disable the
-     * default timeout; pass `timeout: 0` to disable the timeout entirely.
+     * default timeout, which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout);
+     * pass `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12162,8 +12346,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12254,8 +12441,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12351,8 +12541,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12457,8 +12650,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12541,8 +12737,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12703,8 +12902,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12794,8 +12996,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12839,8 +13044,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12933,8 +13141,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -12969,8 +13180,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13031,8 +13245,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13107,8 +13324,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13175,8 +13395,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13234,8 +13457,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13295,8 +13521,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13342,8 +13571,11 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13726,8 +13958,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13748,8 +13983,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13792,8 +14030,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13880,8 +14121,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -13936,8 +14180,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -14041,8 +14288,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -14172,8 +14422,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -14284,8 +14537,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -14338,8 +14594,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -14469,8 +14728,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -14530,8 +14792,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -14617,8 +14882,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -14660,8 +14928,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15063,8 +15334,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15093,8 +15367,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15122,8 +15399,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15161,8 +15441,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15194,8 +15477,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15227,8 +15513,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15262,8 +15551,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15295,8 +15587,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15525,8 +15820,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15603,8 +15901,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15658,8 +15959,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15760,8 +16064,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15792,8 +16099,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15859,8 +16169,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -15961,8 +16274,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -16031,8 +16347,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -16066,8 +16385,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -16110,8 +16432,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -16177,8 +16502,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -16218,8 +16546,11 @@ export interface Locator {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -20723,8 +21054,11 @@ export interface FileChooser {
     /**
      * Allows to cancel the operation using an
      * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-     * pass `timeout: 0` to disable the timeout entirely.
+     * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+     * which can be changed using
+     * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+     * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+     * `timeout: 0` to disable the timeout entirely.
      */
     signal?: AbortSignal;
 
@@ -24957,8 +25291,11 @@ export interface LocatorScreenshotOptions {
   /**
    * Allows to cancel the operation using an
    * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-   * pass `timeout: 0` to disable the timeout entirely.
+   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+   * which can be changed using
+   * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+   * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+   * `timeout: 0` to disable the timeout entirely.
    */
   signal?: AbortSignal;
 
@@ -24987,8 +25324,11 @@ interface ElementHandleWaitForSelectorOptions {
   /**
    * Allows to cancel the operation using an
    * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-   * pass `timeout: 0` to disable the timeout entirely.
+   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+   * which can be changed using
+   * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+   * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+   * `timeout: 0` to disable the timeout entirely.
    */
   signal?: AbortSignal;
 
@@ -25511,8 +25851,11 @@ interface PageWaitForSelectorOptions {
   /**
    * Allows to cancel the operation using an
    * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-   * pass `timeout: 0` to disable the timeout entirely.
+   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+   * which can be changed using
+   * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+   * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+   * `timeout: 0` to disable the timeout entirely.
    */
   signal?: AbortSignal;
 
@@ -25555,8 +25898,11 @@ interface PageWaitForFunctionOptions {
   /**
    * Allows to cancel the operation using an
    * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-   * pass `timeout: 0` to disable the timeout entirely.
+   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+   * which can be changed using
+   * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+   * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+   * `timeout: 0` to disable the timeout entirely.
    */
   signal?: AbortSignal;
 
@@ -25662,8 +26008,11 @@ export interface PageScreenshotOptions {
   /**
    * Allows to cancel the operation using an
    * [`AbortSignal`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal). If the signal is aborted, the
-   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout;
-   * pass `timeout: 0` to disable the timeout entirely.
+   * operation will be aborted and throw an error. Note that providing a signal does not disable the default timeout,
+   * which can be changed using
+   * [browserContext.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-default-timeout)
+   * or [page.setDefaultTimeout(timeout)](https://playwright.dev/docs/api/class-page#page-set-default-timeout); pass
+   * `timeout: 0` to disable the timeout entirely.
    */
   signal?: AbortSignal;
 

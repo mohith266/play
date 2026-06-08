@@ -73,7 +73,7 @@ export class Browser extends ChannelOwner<channels.BrowserChannel> implements ap
     for (const page of context.pages())
       page._onClose();
     context._onClose();
-    await this._channel.disconnectFromReusedContext({ reason });
+    await this._channel.disconnectFromReusedContext({ reason, signal: undefined });
   }
 
   async _innerNewContext(userOptions: BrowserContextOptions = {}, forReuse: boolean): Promise<BrowserContext> {
@@ -130,12 +130,12 @@ export class Browser extends ChannelOwner<channels.BrowserChannel> implements ap
   }
 
   async bind(title: string, options: { workspaceDir?: string, metadata?: Record<string, any>, host?: string, port?: number } = {}): Promise<{ endpoint: string }> {
-    const { endpoint } = await this._channel.startServer({ title, ...options });
+    const { endpoint } = await this._channel.startServer({ title, ...options, signal: undefined });
     return { endpoint };
   }
 
   async unbind(): Promise<void> {
-    await this._channel.stopServer();
+    await this._channel.stopServer({ signal: undefined });
   }
 
   async newPage(options: BrowserContextOptions = {}): Promise<Page> {
@@ -153,16 +153,16 @@ export class Browser extends ChannelOwner<channels.BrowserChannel> implements ap
   }
 
   async newBrowserCDPSession(): Promise<api.CDPSession> {
-    return CDPSession.from((await this._channel.newBrowserCDPSession()).session);
+    return CDPSession.from((await this._channel.newBrowserCDPSession({ signal: undefined })).session);
   }
 
   async startTracing(page?: Page, options: { path?: string; screenshots?: boolean; categories?: string[]; } = {}) {
     this._path = options.path;
-    await this._channel.startTracing({ ...options, page: page ? page._channel : undefined });
+    await this._channel.startTracing({ ...options, page: page ? page._channel : undefined, signal: undefined });
   }
 
   async stopTracing(): Promise<Buffer> {
-    const artifact = Artifact.from((await this._channel.stopTracing()).artifact);
+    const artifact = Artifact.from((await this._channel.stopTracing({ signal: undefined })).artifact);
     const buffer = await artifact.readIntoBuffer();
     await artifact.delete();
     if (this._path) {
@@ -183,7 +183,7 @@ export class Browser extends ChannelOwner<channels.BrowserChannel> implements ap
       if (this._shouldCloseConnectionOnClose)
         this._connection.close();
       else
-        await this._channel.close(options);
+        await this._channel.close({ ...options, signal: undefined });
       await this._closedPromise;
     } catch (e) {
       if (isTargetClosedError(e))

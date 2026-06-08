@@ -646,7 +646,7 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
     assertDone(throwRetargetableDOMError(result));
   }
 
-  async setInputFiles(progress: Progress, params: Omit<channels.ElementHandleSetInputFilesParams, 'timeout'>) {
+  async setInputFiles(progress: Progress, params: Omit<channels.ElementHandleSetInputFilesParams, 'timeout' | 'signal'>) {
     const inputFileItems = await progress.race(prepareFilesForUpload(this._frame, params));
     await this._markAsTargetElement(progress);
     const result = await this._setInputFiles(progress, inputFileItems);

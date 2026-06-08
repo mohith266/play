@@ -25,31 +25,31 @@ export class Clock implements api.Clock {
   }
 
   async install(options: { time?: number | string | Date } = { }) {
-    await this._browserContext._channel.clockInstall(options.time !== undefined ? parseTime(options.time) : {});
+    await this._browserContext._channel.clockInstall({ ...(options.time !== undefined ? parseTime(options.time) : {}), signal: undefined });
   }
 
   async fastForward(ticks: number | string) {
-    await this._browserContext._channel.clockFastForward(parseTicks(ticks));
+    await this._browserContext._channel.clockFastForward({ ...parseTicks(ticks), signal: undefined });
   }
 
   async pauseAt(time: number | string | Date) {
-    await this._browserContext._channel.clockPauseAt(parseTime(time));
+    await this._browserContext._channel.clockPauseAt({ ...parseTime(time), signal: undefined });
   }
 
   async resume() {
-    await this._browserContext._channel.clockResume({});
+    await this._browserContext._channel.clockResume({ signal: undefined });
   }
 
   async runFor(ticks: number | string) {
-    await this._browserContext._channel.clockRunFor(parseTicks(ticks));
+    await this._browserContext._channel.clockRunFor({ ...parseTicks(ticks), signal: undefined });
   }
 
   async setFixedTime(time: string | number | Date) {
-    await this._browserContext._channel.clockSetFixedTime(parseTime(time));
+    await this._browserContext._channel.clockSetFixedTime({ ...parseTime(time), signal: undefined });
   }
 
   async setSystemTime(time: string | number | Date) {
-    await this._browserContext._channel.clockSetSystemTime(parseTime(time));
+    await this._browserContext._channel.clockSetSystemTime({ ...parseTime(time), signal: undefined });
   }
 }
 

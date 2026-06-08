@@ -25,18 +25,18 @@ export class Coverage implements api.Coverage {
   }
 
   async startJSCoverage(options: channels.PageStartJSCoverageOptions = {}) {
-    await this._channel.startJSCoverage(options);
+    await this._channel.startJSCoverage({ ...options, signal: undefined });
   }
 
   async stopJSCoverage(): Promise<channels.PageStopJSCoverageResult['entries']> {
-    return (await this._channel.stopJSCoverage()).entries;
+    return (await this._channel.stopJSCoverage({ signal: undefined })).entries;
   }
 
   async startCSSCoverage(options: channels.PageStartCSSCoverageOptions = {}) {
-    await this._channel.startCSSCoverage(options);
+    await this._channel.startCSSCoverage({ ...options, signal: undefined });
   }
 
   async stopCSSCoverage(): Promise<channels.PageStopCSSCoverageResult['entries']> {
-    return (await this._channel.stopCSSCoverage()).entries;
+    return (await this._channel.stopCSSCoverage({ signal: undefined })).entries;
   }
 }

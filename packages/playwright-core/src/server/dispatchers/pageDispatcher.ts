@@ -416,6 +416,10 @@ export class PageDispatcher extends Dispatcher<Page, channels.PageChannel, Brows
   }
 
   async screencastStop(params: channels.PageScreencastStopParams, progress?: Progress): Promise<channels.PageScreencastStopResult> {
+    await this._stopScreencast();
+  }
+
+  private async _stopScreencast() {
     if (this._videoRecorder) {
       await this._videoRecorder.stop();
       this._videoRecorder = undefined;
@@ -481,7 +485,7 @@ export class PageDispatcher extends Dispatcher<Page, channels.PageChannel, Brows
     if (this._cssCoverageActive)
       (this._page.coverage as CRCoverage).stopCSSCoverage().catch(() => {});
     this._cssCoverageActive = false;
-    this.screencastStop({}, undefined).catch(() => {});
+    this._stopScreencast().catch(() => {});
   }
 
   async setDockTile(params: channels.PageSetDockTileParams): Promise<void> {

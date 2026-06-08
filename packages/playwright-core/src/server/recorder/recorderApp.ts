@@ -38,7 +38,7 @@ import type * as channels from '@protocol/channels';
 import type { Progress } from '../progress';
 import type { AriaTemplateNode } from '@isomorphic/ariaSnapshot';
 
-export type RecorderAppParams = channels.BrowserContextEnableRecorderParams & {
+export type RecorderAppParams = Omit<channels.BrowserContextEnableRecorderParams, 'signal'> & {
   browserName: string;
   sdkLanguage: Language;
   headed: boolean;
@@ -176,7 +176,7 @@ export class RecorderApp {
     });
   }
 
-  static async show(context: BrowserContext, params: channels.BrowserContextEnableRecorderParams) {
+  static async show(context: BrowserContext, params: Omit<channels.BrowserContextEnableRecorderParams, 'signal'>) {
     if (process.env.PW_CODEGEN_NO_INSPECTOR)
       return;
     const recorder = await Recorder.forContext(context, params);
@@ -198,7 +198,7 @@ export class RecorderApp {
     void Recorder.forContext(context, {}).then(recorder => RecorderApp._show(recorder, context, {})).catch(() => {});
   }
 
-  private static async _show(recorder: Recorder, inspectedContext: BrowserContext, params: channels.BrowserContextEnableRecorderParams) {
+  private static async _show(recorder: Recorder, inspectedContext: BrowserContext, params: Omit<channels.BrowserContextEnableRecorderParams, 'signal'>) {
     if ((inspectedContext as any)[recorderAppSymbol])
       return;
     (inspectedContext as any)[recorderAppSymbol] = true;
@@ -356,7 +356,7 @@ function determinePrimaryGeneratorId(sdkLanguage: Language): string {
 }
 
 export class ProgrammaticRecorderApp {
-  static async run(inspectedContext: BrowserContext, recorder: Recorder, browserName: string, params: channels.BrowserContextEnableRecorderParams) {
+  static async run(inspectedContext: BrowserContext, recorder: Recorder, browserName: string, params: Omit<channels.BrowserContextEnableRecorderParams, 'signal'>) {
     let lastAction: actions.ActionInContext | null = null;
     const languages = [...languageSet()];
 

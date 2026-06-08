@@ -57,6 +57,7 @@ class Root extends ChannelOwner<channels.RootChannel> {
   async initialize(): Promise<Playwright> {
     return Playwright.from((await this._channel.initialize({
       sdkLanguage: 'javascript',
+      signal: undefined,
     })).playwright);
   }
 }
@@ -182,8 +183,7 @@ export class Connection extends EventEmitter {
       throw new Error('The object has been collected to prevent unbounded heap growth.');
 
     const signal = options.signal;
-    if (signal?.aborted)
-      throw signal.reason;
+    signal?.throwIfAborted();
 
     const guid = object._guid;
     const type = object._type;
@@ -196,7 +196,7 @@ export class Connection extends EventEmitter {
     const location = options.frames?.[0] ? { file: options.frames[0].file, line: options.frames[0].line, column: options.frames[0].column } : undefined;
     const metadata: channels.Metadata = { title: options.title, location, internal: options.internal, stepId: options.stepId };
     if (this._tracingCount && options.frames && type !== 'LocalUtils')
-      this._localUtils?.addStackToTracingNoReply({ callData: { stack: options.frames ?? [], id } }).catch(() => {});
+      this._localUtils?.addStackToTracingNoReply({ callData: { stack: options.frames ?? [], id }, signal: undefined }).catch(() => {});
     // We need to exit zones before calling into the server, otherwise
     // when we receive events from the server, we would be in an API zone.
     this._platform.zones.empty.run(() => this.onmessage({ ...message, metadata }));

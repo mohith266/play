@@ -202,14 +202,14 @@ export abstract class BrowserContext<EM extends EventMap = EventMap> extends Sdk
     return true;
   }
 
-  static reusableContextHash(params: channels.BrowserNewContextForReuseParams): string {
+  static reusableContextHash(params: Omit<channels.BrowserNewContextForReuseParams, 'signal'>): string {
     const paramsCopy = { ...params };
 
     if (paramsCopy.selectorEngines?.length === 0)
       delete paramsCopy.selectorEngines;
 
     for (const k of Object.keys(paramsCopy)) {
-      const key = k as keyof channels.BrowserNewContextForReuseParams;
+      const key = k as keyof Omit<channels.BrowserNewContextForReuseParams, 'signal'>;
       if (paramsCopy[key] === defaultNewContextParamValues[key])
         delete paramsCopy[key];
     }
@@ -219,7 +219,7 @@ export abstract class BrowserContext<EM extends EventMap = EventMap> extends Sdk
     return JSON.stringify(paramsCopy);
   }
 
-  async resetForReuse(progress: Progress, params: channels.BrowserNewContextForReuseParams | null) {
+  async resetForReuse(progress: Progress, params: Omit<channels.BrowserNewContextForReuseParams, 'signal'> | null) {
     await this.tracing.resetForReuse(progress);
 
     if (params) {
@@ -812,7 +812,7 @@ export function normalizeProxySettings(proxy: types.ProxySettings): types.ProxyS
   return { ...proxy, server, bypass };
 }
 
-const paramsThatAllowContextReuse: (keyof channels.BrowserNewContextForReuseParams)[] = [
+const paramsThatAllowContextReuse: (keyof Omit<channels.BrowserNewContextForReuseParams, 'signal'>)[] = [
   'colorScheme',
   'forcedColors',
   'reducedMotion',
@@ -823,7 +823,7 @@ const paramsThatAllowContextReuse: (keyof channels.BrowserNewContextForReusePara
   'testIdAttributeName',
 ];
 
-const defaultNewContextParamValues: channels.BrowserNewContextForReuseParams = {
+const defaultNewContextParamValues: Omit<channels.BrowserNewContextForReuseParams, 'signal'> = {
   noDefaultViewport: false,
   ignoreHTTPSErrors: false,
   javaScriptEnabled: true,

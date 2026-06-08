@@ -155,7 +155,7 @@ export class Electron extends SdkObject {
     this.logName = 'browser';
   }
 
-  async launch(progress: Progress, options: Omit<channels.ElectronLaunchParams, 'timeout'>): Promise<ElectronApplication> {
+  async launch(progress: Progress, options: Omit<channels.ElectronLaunchParams, 'timeout' | 'signal'>): Promise<ElectronApplication> {
     let app: ElectronApplication | undefined = undefined;
     // --remote-debugging-port=0 must be the last playwright's argument, loader.ts relies on it.
     let electronArguments = ['--inspect=0', '--remote-debugging-port=0', ...(options.args || [])];

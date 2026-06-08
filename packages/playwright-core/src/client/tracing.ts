@@ -50,15 +50,16 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
         snapshots: options.snapshots,
         screenshots: options.screenshots,
         live: options.live,
+        signal: undefined,
       });
-      const { traceName } = await this._channel.tracingStartChunk({ name: options.name, title: options.title });
+      const { traceName } = await this._channel.tracingStartChunk({ name: options.name, title: options.title, signal: undefined });
       await this._startCollectingStacks(traceName, this._isLive);
     });
   }
 
   async startChunk(options: { name?: string, title?: string } = {}) {
     await this._wrapApiCall(async () => {
-      const { traceName } = await this._channel.tracingStartChunk(options);
+      const { traceName } = await this._channel.tracingStartChunk({ ...options, signal: undefined });
       await this._startCollectingStacks(traceName, this._isLive);
     });
   }
@@ -66,12 +67,12 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
   async group(name: string, options: { location?: { file: string, line?: number, column?: number } } = {}) {
     if (options.location)
       this._additionalSources.add(options.location.file);
-    await this._channel.tracingGroup({ name, location: options.location });
+    await this._channel.tracingGroup({ name, location: options.location, signal: undefined });
     return new DisposableStub(() => this.groupEnd());
   }
 
   async groupEnd() {
-    await this._channel.tracingGroupEnd();
+    await this._channel.tracingGroupEnd({ signal: undefined });
   }
 
   private async _startCollectingStacks(traceName: string, live: boolean) {
@@ -79,7 +80,7 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
       this._isTracing = true;
       this._connection.setIsTracing(true);
     }
-    const result = await this._connection.localUtils()?.tracingStarted({ tracesDir: this._tracesDir, traceName, live });
+    const result = await this._connection.localUtils()?.tracingStarted({ tracesDir: this._tracesDir, traceName, live, signal: undefined });
     this._stacksId = result?.stacksId;
   }
 
@@ -92,7 +93,7 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
   async stop(options: { path?: string } = {}) {
     await this._wrapApiCall(async () => {
       await this._doStopChunk(options.path);
-      await this._channel.tracingStop();
+      await this._channel.tracingStop({ signal: undefined });
     });
   }
 
@@ -136,6 +137,7 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
         harPath: isZip ? undefined : har,
         resourcesDir: options.resourcesDir,
       },
+      signal: undefined,
     });
     this._harRecorders.set(harId, { path: har, resourcesDir: options.resourcesDir });
     return harId;
@@ -150,7 +152,7 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
     const isZip = harParams.path.endsWith('.zip');
 
     if (isLocal) {
-      const { entries } = await this._channel.harExport({ harId, mode: 'entries' });
+      const { entries } = await this._channel.harExport({ harId, mode: 'entries', signal: undefined });
       if (!isZip) {
         // Server wrote HAR and resources to the user's chosen paths.
         return;
@@ -158,11 +160,11 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
       const localUtils = this._connection.localUtils();
       if (!localUtils)
         throw new Error('Cannot save zipped HAR in thin clients');
-      await localUtils.zip({ zipFile: harParams.path, entries: entries!, mode: 'write', includeSources: false, additionalSources: [] });
+      await localUtils.zip({ zipFile: harParams.path, entries: entries!, mode: 'write', includeSources: false, additionalSources: [], signal: undefined });
       return;
     }
 
-    const { artifact: artifactChannel } = await this._channel.harExport({ harId, mode: 'archive' });
+    const { artifact: artifactChannel } = await this._channel.harExport({ harId, mode: 'archive', signal: undefined });
     const artifact = Artifact.from(artifactChannel!);
     if (isZip) {
       await artifact.saveAs(harParams.path);
@@ -173,7 +175,7 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
     if (!localUtils)
       throw new Error('Uncompressed har is not supported in thin clients');
     await artifact.saveAs(harParams.path + '.tmp');
-    await localUtils.harUnzip({ zipFile: harParams.path + '.tmp', harFile: harParams.path, resourcesDir: harParams.resourcesDir });
+    await localUtils.harUnzip({ zipFile: harParams.path + '.tmp', harFile: harParams.path, resourcesDir: harParams.resourcesDir, signal: undefined });
     await artifact.delete();
   }
 
@@ -191,9 +193,9 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
 
     if (!filePath) {
       // Not interested in artifacts.
-      await this._channel.tracingStopChunk({ mode: 'discard' });
+      await this._channel.tracingStopChunk({ mode: 'discard', signal: undefined });
       if (this._stacksId)
-        await this._connection.localUtils()!.traceDiscarded({ stacksId: this._stacksId });
+        await this._connection.localUtils()!.traceDiscarded({ stacksId: this._stacksId, signal: undefined });
       return;
     }
 
@@ -204,17 +206,17 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
     const isLocal = !this._connection.isRemote();
 
     if (isLocal) {
-      const result = await this._channel.tracingStopChunk({ mode: 'entries' });
-      await localUtils.zip({ zipFile: filePath, entries: result.entries!, mode: 'write', stacksId: this._stacksId, includeSources: this._includeSources, additionalSources });
+      const result = await this._channel.tracingStopChunk({ mode: 'entries', signal: undefined });
+      await localUtils.zip({ zipFile: filePath, entries: result.entries!, mode: 'write', stacksId: this._stacksId, includeSources: this._includeSources, additionalSources, signal: undefined });
       return;
     }
 
-    const result = await this._channel.tracingStopChunk({ mode: 'archive' });
+    const result = await this._channel.tracingStopChunk({ mode: 'archive', signal: undefined });
 
     // The artifact may be missing if the browser closed while stopping tracing.
     if (!result.artifact) {
       if (this._stacksId)
-        await localUtils.traceDiscarded({ stacksId: this._stacksId });
+        await localUtils.traceDiscarded({ stacksId: this._stacksId, signal: undefined });
       return;
     }
 
@@ -223,7 +225,7 @@ export class Tracing extends ChannelOwner<channels.TracingChannel> implements ap
     await artifact.saveAs(filePath);
     await artifact.delete();
 
-    await localUtils.zip({ zipFile: filePath, entries: [], mode: 'append', stacksId: this._stacksId, includeSources: this._includeSources, additionalSources });
+    await localUtils.zip({ zipFile: filePath, entries: [], mode: 'append', stacksId: this._stacksId, includeSources: this._includeSources, additionalSources, signal: undefined });
   }
 
   _resetStackCounter() {
