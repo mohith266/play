@@ -10,8 +10,11 @@ There are two common ways to use it:
 - **Seed a known credential.** The passkey already exists — for example, your backend provisioned
   it for a test user. Import it with [`method: Credentials.create`] so the app under test can sign
   in right away. See the first example below.
-- **Capture a credential, then reuse it.** Let the app register a passkey once in a setup test,
-  read it back with [`method: Credentials.get`], and seed it into later tests — the same way
+- **Capture a passkey, then reuse it.** Let the app register a passkey once in a setup test and save
+  it as part of the [storage state](../auth.md) by passing `credentials: true` to
+  [`method: BrowserContext.storageState`]. When that state is supplied to a later context — via the
+  [`option: Browser.newContext.storageState`] option or [`method: BrowserContext.setStorageState`] —
+  the passkey is re-seeded and the authenticator installed automatically, the same way
   [`method: BrowserContext.storageState`] reuses signed-in state. See the second example below.
 
 **Usage: seed a known credential**
@@ -37,7 +40,7 @@ await page.goto('https://example.com/login');
 **Usage: capture a passkey, then reuse it**
 
 ```js
-// setup test: let the app register a passkey, then save it.
+// setup test: let the app register a passkey, then save the storage state with it.
 const context = await browser.newContext();
 await context.credentials.install();
 
@@ -45,17 +48,13 @@ const page = await context.newPage();
 await page.goto('https://example.com/register');
 await page.getByRole('button', { name: 'Create a passkey' }).click();
 
-// Read back the passkey the page registered — it includes the private key.
-const [credential] = await context.credentials.get({ rpId: 'example.com' });
-fs.writeFileSync('playwright/.auth/passkey.json', JSON.stringify(credential));
+// The saved state includes the registered passkey, along with its private key.
+await context.storageState({ path: 'playwright/.auth/state.json', credentials: true });
 ```
 
 ```js
-// later test: seed the captured passkey so the app starts already enrolled.
-const credential = JSON.parse(fs.readFileSync('playwright/.auth/passkey.json', 'utf8'));
-const context = await browser.newContext();
-await context.credentials.create(credential);
-await context.credentials.install();
+// later test: the captured passkey is re-seeded and the authenticator installed automatically.
+const context = await browser.newContext({ storageState: 'playwright/.auth/state.json' });
 
 const page = await context.newPage();
 await page.goto('https://example.com/login');

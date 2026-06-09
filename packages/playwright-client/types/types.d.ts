@@ -9571,7 +9571,9 @@ export interface BrowserContext {
   setOffline(offline: boolean): Promise<void>;
 
   /**
-   * Clears the existing cookies, local storage and IndexedDB entries for all origins and sets the new storage state.
+   * Clears the existing cookies, local storage, IndexedDB entries and virtual WebAuthn credentials, and sets the new
+   * storage state. When the storage state contains credentials, the virtual WebAuthn authenticator is installed
+   * (equivalent to [credentials.install()](https://playwright.dev/docs/api/class-credentials#credentials-install)).
    *
    * **Usage**
    *
@@ -9636,11 +9638,21 @@ export interface BrowserContext {
   }): Promise<void>;
 
   /**
-   * Returns storage state for this browser context, contains current cookies, local storage snapshot and IndexedDB
-   * snapshot.
+   * Returns storage state for this browser context, contains current cookies, local storage snapshot, IndexedDB
+   * snapshot and virtual WebAuthn credentials.
    * @param options
    */
   storageState(options?: {
+    /**
+     * Set to `true` to include the context's virtual WebAuthn
+     * [browserContext.credentials](https://playwright.dev/docs/api/class-browsercontext#browser-context-credentials)
+     * (passkeys) in the storage state snapshot. The captured credentials carry their private keys, so they can be
+     * re-seeded into a later context via the
+     * [`storageState`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-storage-state) option or
+     * [browserContext.setStorageState(storageState)](https://playwright.dev/docs/api/class-browsercontext#browser-context-set-storage-state).
+     */
+    credentials?: boolean;
+
     /**
      * Set to `true` to include [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) in the storage
      * state snapshot. If your application uses IndexedDB to store authentication tokens, like Firebase Authentication,
@@ -18857,7 +18869,7 @@ export interface Coverage {
  * **Usage: capture a passkey, then reuse it**
  *
  * ```js
- * // setup test: let the app register a passkey, then save it.
+ * // setup test: let the app register a passkey, then save the storage state with it.
  * const context = await browser.newContext();
  * await context.credentials.install();
  *
@@ -18865,17 +18877,13 @@ export interface Coverage {
  * await page.goto('https://example.com/register');
  * await page.getByRole('button', { name: 'Create a passkey' }).click();
  *
- * // Read back the passkey the page registered — it includes the private key.
- * const [credential] = await context.credentials.get({ rpId: 'example.com' });
- * fs.writeFileSync('playwright/.auth/passkey.json', JSON.stringify(credential));
+ * // The saved state includes the registered passkey, along with its private key.
+ * await context.storageState({ path: 'playwright/.auth/state.json', credentials: true });
  * ```
  *
  * ```js
- * // later test: seed the captured passkey so the app starts already enrolled.
- * const credential = JSON.parse(fs.readFileSync('playwright/.auth/passkey.json', 'utf8'));
- * const context = await browser.newContext();
- * await context.credentials.create(credential);
- * await context.credentials.install();
+ * // later test: the captured passkey is re-seeded and the authenticator installed automatically.
+ * const context = await browser.newContext({ storageState: 'playwright/.auth/state.json' });
  *
  * const page = await context.newPage();
  * await page.goto('https://example.com/login');
