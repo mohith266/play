@@ -24,7 +24,7 @@ declare global {
   }
 }
 
-type DocumentTheme = 'dark-mode' | 'light-mode';
+export type DocumentTheme = 'dark-mode' | 'light-mode';
 export type Theme = DocumentTheme | 'system';
 
 const kDefaultTheme: Theme = 'system';
@@ -93,13 +93,19 @@ export function currentDocumentTheme(): DocumentTheme | null {
   return null;
 }
 
-export function useThemeSetting(): [Theme, (value: Theme) => void] {
+export function useThemeSetting(): [Theme, DocumentTheme, (value: Theme) => void] {
   const [theme, setTheme] = React.useState<Theme>(currentTheme());
+  const [documentTheme, setDocumentTheme] = React.useState<DocumentTheme>(() => currentDocumentTheme() ?? 'light-mode');
 
   React.useEffect(() => {
     settings.setString(kThemeSettingsKey, theme);
     updateDocumentTheme(theme);
   }, [theme]);
 
-  return [theme, setTheme];
+  React.useEffect(() => {
+    addThemeListener(setDocumentTheme);
+    return () => removeThemeListener(setDocumentTheme);
+  }, []);
+
+  return [theme, documentTheme, setTheme];
 }

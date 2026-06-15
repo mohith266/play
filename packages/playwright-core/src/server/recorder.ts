@@ -41,7 +41,7 @@ import type { AriaTemplateNode } from '@isomorphic/ariaSnapshot';
 import type { Progress } from './progress';
 import type * as channels from '@protocol/channels';
 import type * as actions from '@recorder/actions';
-import type { CallLog, CallLogStatus, ElementInfo, Mode, OverlayState, Source, UIState } from '@recorder/recorderTypes';
+import type { CallLog, CallLogStatus, ElementInfo, Mode, OverlayState, OverlayTheme, Source, UIState } from '@recorder/recorderTypes';
 import type { RegisteredListener } from '@utils/eventsHelper';
 
 const recorderSymbol = Symbol('recorderSymbol');
@@ -79,7 +79,7 @@ export class Recorder extends EventEmitter<RecorderEventMap> implements Instrume
   private _params: RecorderParams;
   private _mode: Mode;
   private _highlightedElement: { selector?: string, ariaTemplate?: AriaTemplateNode } = {};
-  private _overlayState: OverlayState = { offsetX: 0 };
+  private _overlayState: OverlayState = { offsetX: 0, theme: 'light-mode' };
   private _currentCallsMetadata = new Map<CallMetadata, SdkObject>();
   private _actionPoints = new Map<string, Point>();
   private _userSources = new Map<string, Source>();
@@ -207,10 +207,10 @@ export class Recorder extends EventEmitter<RecorderEventMap> implements Instrume
         await this.setMode(mode);
       });
 
-      await this._context.exposeBinding(progress, '__pw_recorderSetOverlayState', async ({ frame }, state: OverlayState) => {
+      await this._context.exposeBinding(progress, '__pw_recorderSetOverlayState', async ({ frame }, state: { offsetX: number }) => {
         if (frame.parentFrame())
           return;
-        this._overlayState = state;
+        this._overlayState = { ...this._overlayState, ...state };
       });
 
       await this._context.exposeBinding(progress, '__pw_resume', () => {
@@ -255,6 +255,10 @@ export class Recorder extends EventEmitter<RecorderEventMap> implements Instrume
 
   mode() {
     return this._mode;
+  }
+
+  setOverlayTheme(theme: OverlayTheme) {
+    this._overlayState = { ...this._overlayState, theme };
   }
 
   async setMode(mode: Mode) {

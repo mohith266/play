@@ -47,8 +47,11 @@ export type EventData = {
   params: any;
 };
 
+export type OverlayTheme = 'dark-mode' | 'light-mode';
+
 export type OverlayState = {
   offsetX: number;
+  theme: OverlayTheme;
 };
 
 export type UIState = {
@@ -108,6 +111,7 @@ declare global {
 export interface RecorderBackend {
   setMode(params: { mode: Mode }): Promise<void>;
   setAutoExpect(params: { autoExpect: boolean }): Promise<void>;
+  setOverlayTheme(params: { theme: OverlayTheme }): Promise<void>;
   resume(): Promise<void>;
   pause(): Promise<void>;
   step(): Promise<void>;

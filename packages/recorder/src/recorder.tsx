@@ -44,7 +44,7 @@ export const Recorder: React.FC = ({}) => {
   const [ariaSnapshot, setAriaSnapshot] = React.useState<string | undefined>();
   const [ariaSnapshotErrors, setAriaSnapshotErrors] = React.useState<SourceHighlight[]>();
   const [settingsOpen, setSettingsOpen] = React.useState(false);
-  const [theme, setTheme] = useThemeSetting();
+  const [theme, documentTheme, setTheme] = useThemeSetting();
   const [autoExpect, setAutoExpect] = useSetting<boolean>('autoExpect', false);
   const settingsButtonRef = React.useRef<HTMLButtonElement>(null);
   const backend = React.useMemo(createRecorderBackend, []);
@@ -103,6 +103,10 @@ export const Recorder: React.FC = ({}) => {
   React.useEffect(() => {
     backend.setAutoExpect({ autoExpect });
   }, [autoExpect, backend]);
+
+  React.useEffect(() => {
+    backend.setOverlayTheme({ theme: documentTheme });
+  }, [documentTheme, backend]);
 
   React.useLayoutEffect(() => {
     messagesEndRef.current?.scrollIntoView({ block: 'center', inline: 'nearest' });
