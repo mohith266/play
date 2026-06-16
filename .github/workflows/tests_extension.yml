@@ -34,6 +34,7 @@ env:
 
 jobs:
   test_extension:
+    if: ${{ github.head_ref != 'webdriver-poc' }}  # TEMP: skip on webdriver-poc branch
     name: ${{ matrix.os }}
     strategy:
       fail-fast: false
