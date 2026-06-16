@@ -835,6 +835,14 @@ export class WKPage implements PageDelegate {
   }
 
   async closePage(runBeforeUnload: boolean): Promise<void> {
+    if (this._session.isDisposed()) {
+      // The page content target is gone (e.g. after a crash) and the orphaned page
+      // proxy cannot be destroyed via the protocol. Finalize the close locally so
+      // page.close() resolves and the page is reported closed.
+      // TODO: the proper fix is in the browser - destroy the orphaned page proxy.
+      this.didClose();
+      return;
+    }
     await this._pageProxySession.sendMayFail('Target.close', {
       targetId: this._session.sessionId,
       runBeforeUnload
