@@ -154,7 +154,7 @@ export type NormalizedContinueOverrides = {
 
 export type EmulatedSize = { viewport: Size, screen: Size };
 
-export type LaunchOptions = Omit<channels.BrowserTypeLaunchParams, 'timeout'> & {
+export type LaunchOptions = Omit<channels.BrowserTypeLaunchParams, 'timeout' | 'signal'> & {
   proxyOverride?: ProxySettings,
   socksProxyPort?: number,
 };

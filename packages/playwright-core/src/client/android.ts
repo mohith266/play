@@ -56,7 +56,7 @@ export class Android extends ChannelOwner<channels.AndroidChannel> implements ap
   }
 
   async devices(options: { port?: number } = {}): Promise<AndroidDevice[]> {
-    const { devices } = await this._channel.devices(options);
+    const { devices } = await this._channel.devices({ ...options, signal: undefined });
     return devices.map(d => AndroidDevice.from(d));
   }
 
@@ -70,7 +70,7 @@ export class Android extends ChannelOwner<channels.AndroidChannel> implements ap
     return await this._wrapApiCall(async () => {
       const deadline = options.timeout ? monotonicTime() + options.timeout : 0;
       const headers = { 'x-playwright-browser': 'android', ...options.headers };
-      const connectParams: channels.LocalUtilsConnectParams = { endpoint, headers, slowMo: options.slowMo, timeout: options.timeout || 0 };
+      const connectParams: channels.LocalUtilsConnectParams = { endpoint, headers, slowMo: options.slowMo, timeout: options.timeout || 0, signal: undefined };
       const connection = await connectToEndpoint(this._connection, connectParams);
 
       let device: AndroidDevice;
@@ -165,11 +165,11 @@ export class AndroidDevice extends ChannelOwner<channels.AndroidDeviceChannel> i
   }
 
   async wait(selector: api.AndroidSelector, options: { state?: 'gone' } & types.TimeoutOptions = {}) {
-    await this._channel.wait({ androidSelector: toSelectorChannel(selector), ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.wait({ androidSelector: toSelectorChannel(selector), ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async fill(selector: api.AndroidSelector, text: string, options: types.TimeoutOptions = {}) {
-    await this._channel.fill({ androidSelector: toSelectorChannel(selector), text, ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.fill({ androidSelector: toSelectorChannel(selector), text, ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async press(selector: api.AndroidSelector, key: api.AndroidKey, options: types.TimeoutOptions = {}) {
@@ -178,43 +178,43 @@ export class AndroidDevice extends ChannelOwner<channels.AndroidDeviceChannel> i
   }
 
   async tap(selector: api.AndroidSelector, options: { duration?: number } & types.TimeoutOptions = {}) {
-    await this._channel.tap({ androidSelector: toSelectorChannel(selector), ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.tap({ androidSelector: toSelectorChannel(selector), ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async drag(selector: api.AndroidSelector, dest: types.Point, options: SpeedOptions & types.TimeoutOptions = {}) {
-    await this._channel.drag({ androidSelector: toSelectorChannel(selector), dest, ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.drag({ androidSelector: toSelectorChannel(selector), dest, ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async fling(selector: api.AndroidSelector, direction: Direction, options: SpeedOptions & types.TimeoutOptions = {}) {
-    await this._channel.fling({ androidSelector: toSelectorChannel(selector), direction, ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.fling({ androidSelector: toSelectorChannel(selector), direction, ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async longTap(selector: api.AndroidSelector, options: types.TimeoutOptions = {}) {
-    await this._channel.longTap({ androidSelector: toSelectorChannel(selector), ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.longTap({ androidSelector: toSelectorChannel(selector), ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async pinchClose(selector: api.AndroidSelector, percent: number, options: SpeedOptions & types.TimeoutOptions = {}) {
-    await this._channel.pinchClose({ androidSelector: toSelectorChannel(selector), percent, ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.pinchClose({ androidSelector: toSelectorChannel(selector), percent, ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async pinchOpen(selector: api.AndroidSelector, percent: number, options: SpeedOptions & types.TimeoutOptions = {}) {
-    await this._channel.pinchOpen({ androidSelector: toSelectorChannel(selector), percent, ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.pinchOpen({ androidSelector: toSelectorChannel(selector), percent, ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async scroll(selector: api.AndroidSelector, direction: Direction, percent: number, options: SpeedOptions & types.TimeoutOptions = {}) {
-    await this._channel.scroll({ androidSelector: toSelectorChannel(selector), direction, percent, ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.scroll({ androidSelector: toSelectorChannel(selector), direction, percent, ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async swipe(selector: api.AndroidSelector, direction: Direction, percent: number, options: SpeedOptions & types.TimeoutOptions = {}) {
-    await this._channel.swipe({ androidSelector: toSelectorChannel(selector), direction, percent, ...options, timeout: this._timeoutSettings.timeout(options) });
+    await this._channel.swipe({ androidSelector: toSelectorChannel(selector), direction, percent, ...options, timeout: this._timeoutSettings.timeout(options), signal: options.signal });
   }
 
   async info(selector: api.AndroidSelector): Promise<api.AndroidElementInfo> {
-    return (await this._channel.info({ androidSelector: toSelectorChannel(selector) })).info;
+    return (await this._channel.info({ androidSelector: toSelectorChannel(selector), signal: undefined })).info;
   }
 
   async screenshot(options: { path?: string } = {}): Promise<Buffer> {
-    const { binary } = await this._channel.screenshot();
+    const { binary } = await this._channel.screenshot({ signal: undefined });
     if (options.path)
       await this._platform.fs().promises.writeFile(options.path, binary);
     return binary;
@@ -229,7 +229,7 @@ export class AndroidDevice extends ChannelOwner<channels.AndroidDeviceChannel> i
       if (this._shouldCloseConnectionOnClose)
         this._connection.close();
       else
-        await this._channel.close();
+        await this._channel.close({ signal: undefined });
     } catch (e) {
       if (isTargetClosedError(e))
         return;
@@ -242,20 +242,20 @@ export class AndroidDevice extends ChannelOwner<channels.AndroidDeviceChannel> i
   }
 
   async shell(command: string): Promise<Buffer> {
-    const { result } = await this._channel.shell({ command });
+    const { result } = await this._channel.shell({ command, signal: undefined });
     return result;
   }
 
   async open(command: string): Promise<AndroidSocket> {
-    return AndroidSocket.from((await this._channel.open({ command })).socket);
+    return AndroidSocket.from((await this._channel.open({ command, signal: undefined })).socket);
   }
 
   async installApk(file: string | Buffer, options?: { args: string[] }): Promise<void> {
-    await this._channel.installApk({ file: await loadFile(this._platform, file), args: options && options.args });
+    await this._channel.installApk({ file: await loadFile(this._platform, file), args: options && options.args, signal: undefined });
   }
 
   async push(file: string | Buffer, path: string, options?: { mode: number }): Promise<void> {
-    await this._channel.push({ file: await loadFile(this._platform, file), path, mode: options ? options.mode : undefined });
+    await this._channel.push({ file: await loadFile(this._platform, file), path, mode: options ? options.mode : undefined, signal: undefined });
   }
 
   async launchBrowser(options: types.BrowserContextOptions & { pkg?: string } = {}): Promise<BrowserContext> {
@@ -298,11 +298,11 @@ export class AndroidSocket extends ChannelOwner<channels.AndroidSocketChannel> i
   }
 
   async write(data: Buffer): Promise<void> {
-    await this._channel.write({ data });
+    await this._channel.write({ data, signal: undefined });
   }
 
   async close(): Promise<void> {
-    await this._channel.close();
+    await this._channel.close({ signal: undefined });
   }
 
   async [Symbol.asyncDispose]() {
@@ -324,23 +324,23 @@ export class AndroidInput implements api.AndroidInput {
   }
 
   async type(text: string) {
-    await this._device._channel.inputType({ text });
+    await this._device._channel.inputType({ text, signal: undefined });
   }
 
   async press(key: api.AndroidKey) {
-    await this._device._channel.inputPress({ key });
+    await this._device._channel.inputPress({ key, signal: undefined });
   }
 
   async tap(point: types.Point) {
-    await this._device._channel.inputTap({ point });
+    await this._device._channel.inputTap({ point, signal: undefined });
   }
 
   async swipe(from: types.Point, segments: types.Point[], steps: number) {
-    await this._device._channel.inputSwipe({ segments, steps });
+    await this._device._channel.inputSwipe({ segments, steps, signal: undefined });
   }
 
   async drag(from: types.Point, to: types.Point, steps: number) {
-    await this._device._channel.inputDrag({ from, to, steps });
+    await this._device._channel.inputDrag({ from, to, steps, signal: undefined });
   }
 }
 
@@ -424,7 +424,7 @@ export class AndroidWebView extends EventEmitter implements api.AndroidWebView {
   }
 
   private async _fetchPage(): Promise<Page> {
-    const { context } = await this._device._channel.connectToWebView({ socketName: this._data.socketName });
+    const { context } = await this._device._channel.connectToWebView({ socketName: this._data.socketName, signal: undefined });
     return BrowserContext.from(context).pages()[0];
   }
 }

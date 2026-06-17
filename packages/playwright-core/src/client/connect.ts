@@ -35,6 +35,7 @@ export async function connectToBrowser(playwright: Playwright, params: ConnectOp
     exposeNetwork: params.exposeNetwork,
     slowMo: params.slowMo,
     timeout: params.timeout || 0,
+    signal: undefined,
   };
   if ((params as any).__testHookRedirectPortForwarding)
     connectParams.socksProxyRedirectPortForTest = (params as any).__testHookRedirectPortForwarding;
@@ -122,7 +123,7 @@ class JsonPipeTransport implements Transport {
   }
 
   async send(message: object) {
-    await this._pipe!.send({ message });
+    await this._pipe!.send({ message, signal: undefined });
   }
 
   onMessage(callback: (message: object) => void) {
@@ -134,7 +135,7 @@ class JsonPipeTransport implements Transport {
   }
 
   async close() {
-    await this._pipe!.close().catch(() => {});
+    await this._pipe!.close({ signal: undefined }).catch(() => {});
   }
 }
 

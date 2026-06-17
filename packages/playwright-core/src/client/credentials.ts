@@ -26,7 +26,7 @@ export class Credentials implements api.Credentials {
   }
 
   async install(): Promise<void> {
-    await this._browserContext._channel.credentialsInstall({});
+    await this._browserContext._channel.credentialsInstall({ signal: undefined });
   }
 
   async create(rpId: string, options: Omit<channels.BrowserContextCredentialsCreateParams, 'rpId'> = {}): Promise<channels.VirtualCredential> {
@@ -34,12 +34,12 @@ export class Credentials implements api.Credentials {
     return credential;
   }
 
-  async get(options: channels.BrowserContextCredentialsGetParams = {}): Promise<channels.VirtualCredential[]> {
+  async get(options: channels.BrowserContextCredentialsGetParams = { signal: undefined }): Promise<channels.VirtualCredential[]> {
     const { credentials } = await this._browserContext._channel.credentialsGet(options);
     return credentials;
   }
 
   async delete(id: string): Promise<void> {
-    await this._browserContext._channel.credentialsDelete({ id });
+    await this._browserContext._channel.credentialsDelete({ id, signal: undefined });
   }
 }

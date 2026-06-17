@@ -150,6 +150,7 @@ export type AndroidDevicesParams = {
   host?: string,
   port?: number,
   omitDriverInstall?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDevicesOptions = {
   host?: string,
@@ -172,7 +173,7 @@ export interface AndroidSocketEventTarget {
 export interface AndroidSocketChannel extends AndroidSocketEventTarget, Channel {
   _type_AndroidSocket: boolean;
   write(params: AndroidSocketWriteParams, progress?: Progress): Promise<AndroidSocketWriteResult>;
-  close(params?: AndroidSocketCloseParams, progress?: Progress): Promise<AndroidSocketCloseResult>;
+  close(params: AndroidSocketCloseParams, progress?: Progress): Promise<AndroidSocketCloseResult>;
 }
 export type AndroidSocketDataEvent = {
   data: Binary,
@@ -180,12 +181,15 @@ export type AndroidSocketDataEvent = {
 export type AndroidSocketCloseEvent = {};
 export type AndroidSocketWriteParams = {
   data: Binary,
+  signal: AbortSignal | undefined,
 };
 export type AndroidSocketWriteOptions = {
 
 };
 export type AndroidSocketWriteResult = void;
-export type AndroidSocketCloseParams = {};
+export type AndroidSocketCloseParams = {
+  signal: AbortSignal | undefined,
+};
 export type AndroidSocketCloseOptions = {};
 export type AndroidSocketCloseResult = void;
 
@@ -217,7 +221,7 @@ export interface AndroidDeviceChannel extends AndroidDeviceEventTarget, Channel 
   scroll(params: AndroidDeviceScrollParams, progress?: Progress): Promise<AndroidDeviceScrollResult>;
   swipe(params: AndroidDeviceSwipeParams, progress?: Progress): Promise<AndroidDeviceSwipeResult>;
   info(params: AndroidDeviceInfoParams, progress?: Progress): Promise<AndroidDeviceInfoResult>;
-  screenshot(params?: AndroidDeviceScreenshotParams, progress?: Progress): Promise<AndroidDeviceScreenshotResult>;
+  screenshot(params: AndroidDeviceScreenshotParams, progress?: Progress): Promise<AndroidDeviceScreenshotResult>;
   inputType(params: AndroidDeviceInputTypeParams, progress?: Progress): Promise<AndroidDeviceInputTypeResult>;
   inputPress(params: AndroidDeviceInputPressParams, progress?: Progress): Promise<AndroidDeviceInputPressResult>;
   inputTap(params: AndroidDeviceInputTapParams, progress?: Progress): Promise<AndroidDeviceInputTapResult>;
@@ -229,7 +233,7 @@ export interface AndroidDeviceChannel extends AndroidDeviceEventTarget, Channel 
   installApk(params: AndroidDeviceInstallApkParams, progress?: Progress): Promise<AndroidDeviceInstallApkResult>;
   push(params: AndroidDevicePushParams, progress?: Progress): Promise<AndroidDevicePushResult>;
   connectToWebView(params: AndroidDeviceConnectToWebViewParams, progress?: Progress): Promise<AndroidDeviceConnectToWebViewResult>;
-  close(params?: AndroidDeviceCloseParams, progress?: Progress): Promise<AndroidDeviceCloseResult>;
+  close(params: AndroidDeviceCloseParams, progress?: Progress): Promise<AndroidDeviceCloseResult>;
 }
 export type AndroidDeviceCloseEvent = {};
 export type AndroidDeviceWebViewAddedEvent = {
@@ -242,6 +246,7 @@ export type AndroidDeviceWaitParams = {
   androidSelector: AndroidSelector,
   state?: 'gone',
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceWaitOptions = {
   state?: 'gone',
@@ -251,6 +256,7 @@ export type AndroidDeviceFillParams = {
   androidSelector: AndroidSelector,
   text: string,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceFillOptions = {
 
@@ -260,6 +266,7 @@ export type AndroidDeviceTapParams = {
   androidSelector: AndroidSelector,
   duration?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceTapOptions = {
   duration?: number,
@@ -270,6 +277,7 @@ export type AndroidDeviceDragParams = {
   dest: Point,
   speed?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceDragOptions = {
   speed?: number,
@@ -280,6 +288,7 @@ export type AndroidDeviceFlingParams = {
   direction: 'up' | 'down' | 'left' | 'right',
   speed?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceFlingOptions = {
   speed?: number,
@@ -288,6 +297,7 @@ export type AndroidDeviceFlingResult = void;
 export type AndroidDeviceLongTapParams = {
   androidSelector: AndroidSelector,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceLongTapOptions = {
 
@@ -298,6 +308,7 @@ export type AndroidDevicePinchCloseParams = {
   percent: number,
   speed?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDevicePinchCloseOptions = {
   speed?: number,
@@ -308,6 +319,7 @@ export type AndroidDevicePinchOpenParams = {
   percent: number,
   speed?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDevicePinchOpenOptions = {
   speed?: number,
@@ -319,6 +331,7 @@ export type AndroidDeviceScrollParams = {
   percent: number,
   speed?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceScrollOptions = {
   speed?: number,
@@ -330,6 +343,7 @@ export type AndroidDeviceSwipeParams = {
   percent: number,
   speed?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceSwipeOptions = {
   speed?: number,
@@ -337,6 +351,7 @@ export type AndroidDeviceSwipeOptions = {
 export type AndroidDeviceSwipeResult = void;
 export type AndroidDeviceInfoParams = {
   androidSelector: AndroidSelector,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceInfoOptions = {
 
@@ -344,13 +359,16 @@ export type AndroidDeviceInfoOptions = {
 export type AndroidDeviceInfoResult = {
   info: AndroidElementInfo,
 };
-export type AndroidDeviceScreenshotParams = {};
+export type AndroidDeviceScreenshotParams = {
+  signal: AbortSignal | undefined,
+};
 export type AndroidDeviceScreenshotOptions = {};
 export type AndroidDeviceScreenshotResult = {
   binary: Binary,
 };
 export type AndroidDeviceInputTypeParams = {
   text: string,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceInputTypeOptions = {
 
@@ -358,6 +376,7 @@ export type AndroidDeviceInputTypeOptions = {
 export type AndroidDeviceInputTypeResult = void;
 export type AndroidDeviceInputPressParams = {
   key: string,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceInputPressOptions = {
 
@@ -365,6 +384,7 @@ export type AndroidDeviceInputPressOptions = {
 export type AndroidDeviceInputPressResult = void;
 export type AndroidDeviceInputTapParams = {
   point: Point,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceInputTapOptions = {
 
@@ -373,6 +393,7 @@ export type AndroidDeviceInputTapResult = void;
 export type AndroidDeviceInputSwipeParams = {
   segments: Point[],
   steps: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceInputSwipeOptions = {
 
@@ -382,6 +403,7 @@ export type AndroidDeviceInputDragParams = {
   from: Point,
   to: Point,
   steps: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceInputDragOptions = {
 
@@ -458,6 +480,7 @@ export type AndroidDeviceLaunchBrowserParams = {
     username?: string,
     password?: string,
   },
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceLaunchBrowserOptions = {
   noDefaultViewport?: boolean,
@@ -536,6 +559,7 @@ export type AndroidDeviceLaunchBrowserResult = {
 };
 export type AndroidDeviceOpenParams = {
   command: string,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceOpenOptions = {
 
@@ -545,6 +569,7 @@ export type AndroidDeviceOpenResult = {
 };
 export type AndroidDeviceShellParams = {
   command: string,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceShellOptions = {
 
@@ -555,6 +580,7 @@ export type AndroidDeviceShellResult = {
 export type AndroidDeviceInstallApkParams = {
   file: Binary,
   args?: string[],
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceInstallApkOptions = {
   args?: string[],
@@ -564,6 +590,7 @@ export type AndroidDevicePushParams = {
   file: Binary,
   path: string,
   mode?: number,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDevicePushOptions = {
   mode?: number,
@@ -571,6 +598,7 @@ export type AndroidDevicePushOptions = {
 export type AndroidDevicePushResult = void;
 export type AndroidDeviceConnectToWebViewParams = {
   socketName: string,
+  signal: AbortSignal | undefined,
 };
 export type AndroidDeviceConnectToWebViewOptions = {
 
@@ -578,7 +606,9 @@ export type AndroidDeviceConnectToWebViewOptions = {
 export type AndroidDeviceConnectToWebViewResult = {
   context: BrowserContextChannel,
 };
-export type AndroidDeviceCloseParams = {};
+export type AndroidDeviceCloseParams = {
+  signal: AbortSignal | undefined,
+};
 export type AndroidDeviceCloseOptions = {};
 export type AndroidDeviceCloseResult = void;
 
@@ -668,6 +698,7 @@ export type APIRequestContextFetchParams = {
   ignoreHTTPSErrors?: boolean,
   maxRedirects?: number,
   maxRetries?: number,
+  signal: AbortSignal | undefined,
 };
 export type APIRequestContextFetchOptions = {
   encodedParams?: string,
@@ -688,6 +719,7 @@ export type APIRequestContextFetchResult = {
 };
 export type APIRequestContextFetchResponseBodyParams = {
   fetchUid: string,
+  signal: AbortSignal | undefined,
 };
 export type APIRequestContextFetchResponseBodyOptions = {
 
@@ -697,6 +729,7 @@ export type APIRequestContextFetchResponseBodyResult = {
 };
 export type APIRequestContextFetchLogParams = {
   fetchUid: string,
+  signal: AbortSignal | undefined,
 };
 export type APIRequestContextFetchLogOptions = {
 
@@ -706,6 +739,7 @@ export type APIRequestContextFetchLogResult = {
 };
 export type APIRequestContextStorageStateParams = {
   indexedDB?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type APIRequestContextStorageStateOptions = {
   indexedDB?: boolean,
@@ -716,6 +750,7 @@ export type APIRequestContextStorageStateResult = {
 };
 export type APIRequestContextDisposeAPIResponseParams = {
   fetchUid: string,
+  signal: AbortSignal | undefined,
 };
 export type APIRequestContextDisposeAPIResponseOptions = {
 
@@ -723,6 +758,7 @@ export type APIRequestContextDisposeAPIResponseOptions = {
 export type APIRequestContextDisposeAPIResponseResult = void;
 export type APIRequestContextDisposeParams = {
   reason?: string,
+  signal: AbortSignal | undefined,
 };
 export type APIRequestContextDisposeOptions = {
   reason?: string,
@@ -750,45 +786,58 @@ export interface ArtifactEventTarget {
 }
 export interface ArtifactChannel extends ArtifactEventTarget, Channel {
   _type_Artifact: boolean;
-  pathAfterFinished(params?: ArtifactPathAfterFinishedParams, progress?: Progress): Promise<ArtifactPathAfterFinishedResult>;
+  pathAfterFinished(params: ArtifactPathAfterFinishedParams, progress?: Progress): Promise<ArtifactPathAfterFinishedResult>;
   saveAs(params: ArtifactSaveAsParams, progress?: Progress): Promise<ArtifactSaveAsResult>;
-  saveAsStream(params?: ArtifactSaveAsStreamParams, progress?: Progress): Promise<ArtifactSaveAsStreamResult>;
-  failure(params?: ArtifactFailureParams, progress?: Progress): Promise<ArtifactFailureResult>;
-  stream(params?: ArtifactStreamParams, progress?: Progress): Promise<ArtifactStreamResult>;
-  cancel(params?: ArtifactCancelParams, progress?: Progress): Promise<ArtifactCancelResult>;
-  delete(params?: ArtifactDeleteParams, progress?: Progress): Promise<ArtifactDeleteResult>;
+  saveAsStream(params: ArtifactSaveAsStreamParams, progress?: Progress): Promise<ArtifactSaveAsStreamResult>;
+  failure(params: ArtifactFailureParams, progress?: Progress): Promise<ArtifactFailureResult>;
+  stream(params: ArtifactStreamParams, progress?: Progress): Promise<ArtifactStreamResult>;
+  cancel(params: ArtifactCancelParams, progress?: Progress): Promise<ArtifactCancelResult>;
+  delete(params: ArtifactDeleteParams, progress?: Progress): Promise<ArtifactDeleteResult>;
 }
-export type ArtifactPathAfterFinishedParams = {};
+export type ArtifactPathAfterFinishedParams = {
+  signal: AbortSignal | undefined,
+};
 export type ArtifactPathAfterFinishedOptions = {};
 export type ArtifactPathAfterFinishedResult = {
   value: string,
 };
 export type ArtifactSaveAsParams = {
   path: string,
+  signal: AbortSignal | undefined,
 };
 export type ArtifactSaveAsOptions = {
 
 };
 export type ArtifactSaveAsResult = void;
-export type ArtifactSaveAsStreamParams = {};
+export type ArtifactSaveAsStreamParams = {
+  signal: AbortSignal | undefined,
+};
 export type ArtifactSaveAsStreamOptions = {};
 export type ArtifactSaveAsStreamResult = {
   stream: StreamChannel,
 };
-export type ArtifactFailureParams = {};
+export type ArtifactFailureParams = {
+  signal: AbortSignal | undefined,
+};
 export type ArtifactFailureOptions = {};
 export type ArtifactFailureResult = {
   error?: string,
 };
-export type ArtifactStreamParams = {};
+export type ArtifactStreamParams = {
+  signal: AbortSignal | undefined,
+};
 export type ArtifactStreamOptions = {};
 export type ArtifactStreamResult = {
   stream: StreamChannel,
 };
-export type ArtifactCancelParams = {};
+export type ArtifactCancelParams = {
+  signal: AbortSignal | undefined,
+};
 export type ArtifactCancelOptions = {};
 export type ArtifactCancelResult = void;
-export type ArtifactDeleteParams = {};
+export type ArtifactDeleteParams = {
+  signal: AbortSignal | undefined,
+};
 export type ArtifactDeleteOptions = {};
 export type ArtifactDeleteResult = void;
 
@@ -802,10 +851,11 @@ export interface StreamEventTarget {
 export interface StreamChannel extends StreamEventTarget, Channel {
   _type_Stream: boolean;
   read(params: StreamReadParams, progress?: Progress): Promise<StreamReadResult>;
-  close(params?: StreamCloseParams, progress?: Progress): Promise<StreamCloseResult>;
+  close(params: StreamCloseParams, progress?: Progress): Promise<StreamCloseResult>;
 }
 export type StreamReadParams = {
   size?: number,
+  signal: AbortSignal | undefined,
 };
 export type StreamReadOptions = {
   size?: number,
@@ -813,7 +863,9 @@ export type StreamReadOptions = {
 export type StreamReadResult = {
   binary: Binary,
 };
-export type StreamCloseParams = {};
+export type StreamCloseParams = {
+  signal: AbortSignal | undefined,
+};
 export type StreamCloseOptions = {};
 export type StreamCloseResult = void;
 
@@ -827,16 +879,19 @@ export interface WritableStreamEventTarget {
 export interface WritableStreamChannel extends WritableStreamEventTarget, Channel {
   _type_WritableStream: boolean;
   write(params: WritableStreamWriteParams, progress?: Progress): Promise<WritableStreamWriteResult>;
-  close(params?: WritableStreamCloseParams, progress?: Progress): Promise<WritableStreamCloseResult>;
+  close(params: WritableStreamCloseParams, progress?: Progress): Promise<WritableStreamCloseResult>;
 }
 export type WritableStreamWriteParams = {
   binary: Binary,
+  signal: AbortSignal | undefined,
 };
 export type WritableStreamWriteOptions = {
 
 };
 export type WritableStreamWriteResult = void;
-export type WritableStreamCloseParams = {};
+export type WritableStreamCloseParams = {
+  signal: AbortSignal | undefined,
+};
 export type WritableStreamCloseOptions = {};
 export type WritableStreamCloseResult = void;
 
@@ -856,16 +911,16 @@ export interface BrowserEventTarget {
 export interface BrowserChannel extends BrowserEventTarget, Channel {
   _type_Browser: boolean;
   startServer(params: BrowserStartServerParams, progress?: Progress): Promise<BrowserStartServerResult>;
-  stopServer(params?: BrowserStopServerParams, progress?: Progress): Promise<BrowserStopServerResult>;
+  stopServer(params: BrowserStopServerParams, progress?: Progress): Promise<BrowserStopServerResult>;
   close(params: BrowserCloseParams, progress?: Progress): Promise<BrowserCloseResult>;
-  killForTests(params?: BrowserKillForTestsParams, progress?: Progress): Promise<BrowserKillForTestsResult>;
-  defaultUserAgentForTest(params?: BrowserDefaultUserAgentForTestParams, progress?: Progress): Promise<BrowserDefaultUserAgentForTestResult>;
+  killForTests(params: BrowserKillForTestsParams, progress?: Progress): Promise<BrowserKillForTestsResult>;
+  defaultUserAgentForTest(params: BrowserDefaultUserAgentForTestParams, progress?: Progress): Promise<BrowserDefaultUserAgentForTestResult>;
   newContext(params: BrowserNewContextParams, progress?: Progress): Promise<BrowserNewContextResult>;
   newContextForReuse(params: BrowserNewContextForReuseParams, progress?: Progress): Promise<BrowserNewContextForReuseResult>;
   disconnectFromReusedContext(params: BrowserDisconnectFromReusedContextParams, progress?: Progress): Promise<BrowserDisconnectFromReusedContextResult>;
-  newBrowserCDPSession(params?: BrowserNewBrowserCDPSessionParams, progress?: Progress): Promise<BrowserNewBrowserCDPSessionResult>;
+  newBrowserCDPSession(params: BrowserNewBrowserCDPSessionParams, progress?: Progress): Promise<BrowserNewBrowserCDPSessionResult>;
   startTracing(params: BrowserStartTracingParams, progress?: Progress): Promise<BrowserStartTracingResult>;
-  stopTracing(params?: BrowserStopTracingParams, progress?: Progress): Promise<BrowserStopTracingResult>;
+  stopTracing(params: BrowserStopTracingParams, progress?: Progress): Promise<BrowserStopTracingResult>;
 }
 export type BrowserContextEvent = {
   context: BrowserContextChannel,
@@ -877,6 +932,7 @@ export type BrowserStartServerParams = {
   metadata?: any,
   host?: string,
   port?: number,
+  signal: AbortSignal | undefined,
 };
 export type BrowserStartServerOptions = {
   workspaceDir?: string,
@@ -887,20 +943,27 @@ export type BrowserStartServerOptions = {
 export type BrowserStartServerResult = {
   endpoint: string,
 };
-export type BrowserStopServerParams = {};
+export type BrowserStopServerParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserStopServerOptions = {};
 export type BrowserStopServerResult = void;
 export type BrowserCloseParams = {
   reason?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserCloseOptions = {
   reason?: string,
 };
 export type BrowserCloseResult = void;
-export type BrowserKillForTestsParams = {};
+export type BrowserKillForTestsParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserKillForTestsOptions = {};
 export type BrowserKillForTestsResult = void;
-export type BrowserDefaultUserAgentForTestParams = {};
+export type BrowserDefaultUserAgentForTestParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserDefaultUserAgentForTestOptions = {};
 export type BrowserDefaultUserAgentForTestResult = {
   userAgent: string,
@@ -978,6 +1041,7 @@ export type BrowserNewContextParams = {
     cookies?: SetNetworkCookie[],
     origins?: SetOriginStorage[],
   },
+  signal: AbortSignal | undefined,
 };
 export type BrowserNewContextOptions = {
   noDefaultViewport?: boolean,
@@ -1129,6 +1193,7 @@ export type BrowserNewContextForReuseParams = {
     cookies?: SetNetworkCookie[],
     origins?: SetOriginStorage[],
   },
+  signal: AbortSignal | undefined,
 };
 export type BrowserNewContextForReuseOptions = {
   noDefaultViewport?: boolean,
@@ -1209,12 +1274,15 @@ export type BrowserNewContextForReuseResult = {
 };
 export type BrowserDisconnectFromReusedContextParams = {
   reason: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserDisconnectFromReusedContextOptions = {
 
 };
 export type BrowserDisconnectFromReusedContextResult = void;
-export type BrowserNewBrowserCDPSessionParams = {};
+export type BrowserNewBrowserCDPSessionParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserNewBrowserCDPSessionOptions = {};
 export type BrowserNewBrowserCDPSessionResult = {
   session: CDPSessionChannel,
@@ -1223,6 +1291,7 @@ export type BrowserStartTracingParams = {
   page?: PageChannel,
   screenshots?: boolean,
   categories?: string[],
+  signal: AbortSignal | undefined,
 };
 export type BrowserStartTracingOptions = {
   page?: PageChannel,
@@ -1230,7 +1299,9 @@ export type BrowserStartTracingOptions = {
   categories?: string[],
 };
 export type BrowserStartTracingResult = void;
-export type BrowserStopTracingParams = {};
+export type BrowserStopTracingParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserStopTracingOptions = {};
 export type BrowserStopTracingResult = {
   artifact: ArtifactChannel,
@@ -1332,12 +1403,12 @@ export interface BrowserContextChannel extends BrowserContextEventTarget, Channe
   addCookies(params: BrowserContextAddCookiesParams, progress?: Progress): Promise<BrowserContextAddCookiesResult>;
   addInitScript(params: BrowserContextAddInitScriptParams, progress?: Progress): Promise<BrowserContextAddInitScriptResult>;
   clearCookies(params: BrowserContextClearCookiesParams, progress?: Progress): Promise<BrowserContextClearCookiesResult>;
-  clearPermissions(params?: BrowserContextClearPermissionsParams, progress?: Progress): Promise<BrowserContextClearPermissionsResult>;
+  clearPermissions(params: BrowserContextClearPermissionsParams, progress?: Progress): Promise<BrowserContextClearPermissionsResult>;
   close(params: BrowserContextCloseParams, progress?: Progress): Promise<BrowserContextCloseResult>;
   cookies(params: BrowserContextCookiesParams, progress?: Progress): Promise<BrowserContextCookiesResult>;
   exposeBinding(params: BrowserContextExposeBindingParams, progress?: Progress): Promise<BrowserContextExposeBindingResult>;
   grantPermissions(params: BrowserContextGrantPermissionsParams, progress?: Progress): Promise<BrowserContextGrantPermissionsResult>;
-  newPage(params?: BrowserContextNewPageParams, progress?: Progress): Promise<BrowserContextNewPageResult>;
+  newPage(params: BrowserContextNewPageParams, progress?: Progress): Promise<BrowserContextNewPageResult>;
   registerSelectorEngine(params: BrowserContextRegisterSelectorEngineParams, progress?: Progress): Promise<BrowserContextRegisterSelectorEngineResult>;
   setTestIdAttributeName(params: BrowserContextSetTestIdAttributeNameParams, progress?: Progress): Promise<BrowserContextSetTestIdAttributeNameResult>;
   setExtraHTTPHeaders(params: BrowserContextSetExtraHTTPHeadersParams, progress?: Progress): Promise<BrowserContextSetExtraHTTPHeadersResult>;
@@ -1348,21 +1419,21 @@ export interface BrowserContextChannel extends BrowserContextEventTarget, Channe
   setOffline(params: BrowserContextSetOfflineParams, progress?: Progress): Promise<BrowserContextSetOfflineResult>;
   storageState(params: BrowserContextStorageStateParams, progress?: Progress): Promise<BrowserContextStorageStateResult>;
   setStorageState(params: BrowserContextSetStorageStateParams, progress?: Progress): Promise<BrowserContextSetStorageStateResult>;
-  pause(params?: BrowserContextPauseParams, progress?: Progress): Promise<BrowserContextPauseResult>;
+  pause(params: BrowserContextPauseParams, progress?: Progress): Promise<BrowserContextPauseResult>;
   enableRecorder(params: BrowserContextEnableRecorderParams, progress?: Progress): Promise<BrowserContextEnableRecorderResult>;
-  disableRecorder(params?: BrowserContextDisableRecorderParams, progress?: Progress): Promise<BrowserContextDisableRecorderResult>;
-  exposeConsoleApi(params?: BrowserContextExposeConsoleApiParams, progress?: Progress): Promise<BrowserContextExposeConsoleApiResult>;
+  disableRecorder(params: BrowserContextDisableRecorderParams, progress?: Progress): Promise<BrowserContextDisableRecorderResult>;
+  exposeConsoleApi(params: BrowserContextExposeConsoleApiParams, progress?: Progress): Promise<BrowserContextExposeConsoleApiResult>;
   newCDPSession(params: BrowserContextNewCDPSessionParams, progress?: Progress): Promise<BrowserContextNewCDPSessionResult>;
   createTempFiles(params: BrowserContextCreateTempFilesParams, progress?: Progress): Promise<BrowserContextCreateTempFilesResult>;
   updateSubscription(params: BrowserContextUpdateSubscriptionParams, progress?: Progress): Promise<BrowserContextUpdateSubscriptionResult>;
   clockFastForward(params: BrowserContextClockFastForwardParams, progress?: Progress): Promise<BrowserContextClockFastForwardResult>;
   clockInstall(params: BrowserContextClockInstallParams, progress?: Progress): Promise<BrowserContextClockInstallResult>;
   clockPauseAt(params: BrowserContextClockPauseAtParams, progress?: Progress): Promise<BrowserContextClockPauseAtResult>;
-  clockResume(params?: BrowserContextClockResumeParams, progress?: Progress): Promise<BrowserContextClockResumeResult>;
+  clockResume(params: BrowserContextClockResumeParams, progress?: Progress): Promise<BrowserContextClockResumeResult>;
   clockRunFor(params: BrowserContextClockRunForParams, progress?: Progress): Promise<BrowserContextClockRunForResult>;
   clockSetFixedTime(params: BrowserContextClockSetFixedTimeParams, progress?: Progress): Promise<BrowserContextClockSetFixedTimeResult>;
   clockSetSystemTime(params: BrowserContextClockSetSystemTimeParams, progress?: Progress): Promise<BrowserContextClockSetSystemTimeResult>;
-  credentialsInstall(params?: BrowserContextCredentialsInstallParams, progress?: Progress): Promise<BrowserContextCredentialsInstallResult>;
+  credentialsInstall(params: BrowserContextCredentialsInstallParams, progress?: Progress): Promise<BrowserContextCredentialsInstallResult>;
   credentialsCreate(params: BrowserContextCredentialsCreateParams, progress?: Progress): Promise<BrowserContextCredentialsCreateResult>;
   credentialsGet(params: BrowserContextCredentialsGetParams, progress?: Progress): Promise<BrowserContextCredentialsGetResult>;
   credentialsDelete(params: BrowserContextCredentialsDeleteParams, progress?: Progress): Promise<BrowserContextCredentialsDeleteResult>;
@@ -1436,6 +1507,7 @@ export type BrowserContextRecorderEventEvent = {
 };
 export type BrowserContextAddCookiesParams = {
   cookies: SetNetworkCookie[],
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextAddCookiesOptions = {
 
@@ -1443,6 +1515,7 @@ export type BrowserContextAddCookiesOptions = {
 export type BrowserContextAddCookiesResult = void;
 export type BrowserContextAddInitScriptParams = {
   source: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextAddInitScriptOptions = {
 
@@ -1460,6 +1533,7 @@ export type BrowserContextClearCookiesParams = {
   path?: string,
   pathRegexSource?: string,
   pathRegexFlags?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextClearCookiesOptions = {
   name?: string,
@@ -1473,11 +1547,14 @@ export type BrowserContextClearCookiesOptions = {
   pathRegexFlags?: string,
 };
 export type BrowserContextClearCookiesResult = void;
-export type BrowserContextClearPermissionsParams = {};
+export type BrowserContextClearPermissionsParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserContextClearPermissionsOptions = {};
 export type BrowserContextClearPermissionsResult = void;
 export type BrowserContextCloseParams = {
   reason?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextCloseOptions = {
   reason?: string,
@@ -1485,6 +1562,7 @@ export type BrowserContextCloseOptions = {
 export type BrowserContextCloseResult = void;
 export type BrowserContextCookiesParams = {
   urls: string[],
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextCookiesOptions = {
 
@@ -1494,6 +1572,7 @@ export type BrowserContextCookiesResult = {
 };
 export type BrowserContextExposeBindingParams = {
   name: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextExposeBindingOptions = {
 
@@ -1504,18 +1583,22 @@ export type BrowserContextExposeBindingResult = {
 export type BrowserContextGrantPermissionsParams = {
   permissions: string[],
   origin?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextGrantPermissionsOptions = {
   origin?: string,
 };
 export type BrowserContextGrantPermissionsResult = void;
-export type BrowserContextNewPageParams = {};
+export type BrowserContextNewPageParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserContextNewPageOptions = {};
 export type BrowserContextNewPageResult = {
   page: PageChannel,
 };
 export type BrowserContextRegisterSelectorEngineParams = {
   selectorEngine: SelectorEngine,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextRegisterSelectorEngineOptions = {
 
@@ -1523,6 +1606,7 @@ export type BrowserContextRegisterSelectorEngineOptions = {
 export type BrowserContextRegisterSelectorEngineResult = void;
 export type BrowserContextSetTestIdAttributeNameParams = {
   testIdAttributeName: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextSetTestIdAttributeNameOptions = {
 
@@ -1530,6 +1614,7 @@ export type BrowserContextSetTestIdAttributeNameOptions = {
 export type BrowserContextSetTestIdAttributeNameResult = void;
 export type BrowserContextSetExtraHTTPHeadersParams = {
   headers: NameValue[],
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextSetExtraHTTPHeadersOptions = {
 
@@ -1541,6 +1626,7 @@ export type BrowserContextSetGeolocationParams = {
     latitude: number,
     accuracy?: number,
   },
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextSetGeolocationOptions = {
   geolocation?: {
@@ -1556,6 +1642,7 @@ export type BrowserContextSetHTTPCredentialsParams = {
     password: string,
     origin?: string,
   },
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextSetHTTPCredentialsOptions = {
   httpCredentials?: {
@@ -1572,6 +1659,7 @@ export type BrowserContextSetNetworkInterceptionPatternsParams = {
     regexFlags?: string,
     urlPattern?: URLPattern,
   }[],
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextSetNetworkInterceptionPatternsOptions = {
 
@@ -1584,6 +1672,7 @@ export type BrowserContextSetWebSocketInterceptionPatternsParams = {
     regexFlags?: string,
     urlPattern?: URLPattern,
   }[],
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextSetWebSocketInterceptionPatternsOptions = {
 
@@ -1591,6 +1680,7 @@ export type BrowserContextSetWebSocketInterceptionPatternsOptions = {
 export type BrowserContextSetWebSocketInterceptionPatternsResult = void;
 export type BrowserContextSetOfflineParams = {
   offline: boolean,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextSetOfflineOptions = {
 
@@ -1598,6 +1688,7 @@ export type BrowserContextSetOfflineOptions = {
 export type BrowserContextSetOfflineResult = void;
 export type BrowserContextStorageStateParams = {
   indexedDB?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextStorageStateOptions = {
   indexedDB?: boolean,
@@ -1611,6 +1702,7 @@ export type BrowserContextSetStorageStateParams = {
     cookies?: SetNetworkCookie[],
     origins?: SetOriginStorage[],
   },
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextSetStorageStateOptions = {
   storageState?: {
@@ -1619,7 +1711,9 @@ export type BrowserContextSetStorageStateOptions = {
   },
 };
 export type BrowserContextSetStorageStateResult = void;
-export type BrowserContextPauseParams = {};
+export type BrowserContextPauseParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserContextPauseOptions = {};
 export type BrowserContextPauseResult = void;
 export type BrowserContextEnableRecorderParams = {
@@ -1635,6 +1729,7 @@ export type BrowserContextEnableRecorderParams = {
   outputFile?: string,
   handleSIGINT?: boolean,
   omitCallTracking?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextEnableRecorderOptions = {
   language?: string,
@@ -1651,15 +1746,20 @@ export type BrowserContextEnableRecorderOptions = {
   omitCallTracking?: boolean,
 };
 export type BrowserContextEnableRecorderResult = void;
-export type BrowserContextDisableRecorderParams = {};
+export type BrowserContextDisableRecorderParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserContextDisableRecorderOptions = {};
 export type BrowserContextDisableRecorderResult = void;
-export type BrowserContextExposeConsoleApiParams = {};
+export type BrowserContextExposeConsoleApiParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserContextExposeConsoleApiOptions = {};
 export type BrowserContextExposeConsoleApiResult = void;
 export type BrowserContextNewCDPSessionParams = {
   page?: PageChannel,
   frame?: FrameChannel,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextNewCDPSessionOptions = {
   page?: PageChannel,
@@ -1674,6 +1774,7 @@ export type BrowserContextCreateTempFilesParams = {
     name: string,
     lastModifiedMs?: number,
   }[],
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextCreateTempFilesOptions = {
   rootDirName?: string,
@@ -1685,6 +1786,7 @@ export type BrowserContextCreateTempFilesResult = {
 export type BrowserContextUpdateSubscriptionParams = {
   event: 'console' | 'dialog' | 'request' | 'response' | 'requestFinished' | 'requestFailed',
   enabled: boolean,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextUpdateSubscriptionOptions = {
 
@@ -1693,6 +1795,7 @@ export type BrowserContextUpdateSubscriptionResult = void;
 export type BrowserContextClockFastForwardParams = {
   ticksNumber?: number,
   ticksString?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextClockFastForwardOptions = {
   ticksNumber?: number,
@@ -1702,6 +1805,7 @@ export type BrowserContextClockFastForwardResult = void;
 export type BrowserContextClockInstallParams = {
   timeNumber?: number,
   timeString?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextClockInstallOptions = {
   timeNumber?: number,
@@ -1711,18 +1815,22 @@ export type BrowserContextClockInstallResult = void;
 export type BrowserContextClockPauseAtParams = {
   timeNumber?: number,
   timeString?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextClockPauseAtOptions = {
   timeNumber?: number,
   timeString?: string,
 };
 export type BrowserContextClockPauseAtResult = void;
-export type BrowserContextClockResumeParams = {};
+export type BrowserContextClockResumeParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserContextClockResumeOptions = {};
 export type BrowserContextClockResumeResult = void;
 export type BrowserContextClockRunForParams = {
   ticksNumber?: number,
   ticksString?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextClockRunForOptions = {
   ticksNumber?: number,
@@ -1732,6 +1840,7 @@ export type BrowserContextClockRunForResult = void;
 export type BrowserContextClockSetFixedTimeParams = {
   timeNumber?: number,
   timeString?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextClockSetFixedTimeOptions = {
   timeNumber?: number,
@@ -1741,13 +1850,16 @@ export type BrowserContextClockSetFixedTimeResult = void;
 export type BrowserContextClockSetSystemTimeParams = {
   timeNumber?: number,
   timeString?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextClockSetSystemTimeOptions = {
   timeNumber?: number,
   timeString?: string,
 };
 export type BrowserContextClockSetSystemTimeResult = void;
-export type BrowserContextCredentialsInstallParams = {};
+export type BrowserContextCredentialsInstallParams = {
+  signal: AbortSignal | undefined,
+};
 export type BrowserContextCredentialsInstallOptions = {};
 export type BrowserContextCredentialsInstallResult = void;
 export type BrowserContextCredentialsCreateParams = {
@@ -1756,6 +1868,7 @@ export type BrowserContextCredentialsCreateParams = {
   userHandle?: string,
   privateKey?: string,
   publicKey?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextCredentialsCreateOptions = {
   id?: string,
@@ -1769,6 +1882,7 @@ export type BrowserContextCredentialsCreateResult = {
 export type BrowserContextCredentialsGetParams = {
   rpId?: string,
   id?: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextCredentialsGetOptions = {
   rpId?: string,
@@ -1779,6 +1893,7 @@ export type BrowserContextCredentialsGetResult = {
 };
 export type BrowserContextCredentialsDeleteParams = {
   id: string,
+  signal: AbortSignal | undefined,
 };
 export type BrowserContextCredentialsDeleteOptions = {
 
@@ -1841,6 +1956,7 @@ export type BrowserTypeLaunchParams = {
   firefoxUserPrefs?: any,
   cdpPort?: number,
   slowMo?: number,
+  signal: AbortSignal | undefined,
 };
 export type BrowserTypeLaunchOptions = {
   channel?: string,
@@ -1958,6 +2074,7 @@ export type BrowserTypeLaunchPersistentContextParams = {
   testIdAttributeName?: string,
   userDataDir: string,
   slowMo?: number,
+  signal: AbortSignal | undefined,
 };
 export type BrowserTypeLaunchPersistentContextOptions = {
   channel?: string,
@@ -2059,6 +2176,7 @@ export type BrowserTypeConnectOverCDPParams = {
   noDefaults?: boolean,
   artifactsDir?: string,
   transport?: Binary,
+  signal: AbortSignal | undefined,
 };
 export type BrowserTypeConnectOverCDPOptions = {
   endpointURL?: string,
@@ -2076,6 +2194,7 @@ export type BrowserTypeConnectOverCDPResult = {
 export type BrowserTypeConnectToWorkerParams = {
   endpoint: string,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type BrowserTypeConnectToWorkerOptions = {
 
@@ -2110,9 +2229,11 @@ export interface DisposableEventTarget {
 }
 export interface DisposableChannel extends DisposableEventTarget, Channel {
   _type_Disposable: boolean;
-  dispose(params?: DisposableDisposeParams, progress?: Progress): Promise<DisposableDisposeResult>;
+  dispose(params: DisposableDisposeParams, progress?: Progress): Promise<DisposableDisposeResult>;
 }
-export type DisposableDisposeParams = {};
+export type DisposableDisposeParams = {
+  signal: AbortSignal | undefined,
+};
 export type DisposableDisposeOptions = {};
 export type DisposableDisposeResult = void;
 
@@ -2178,6 +2299,7 @@ export type ElectronLaunchParams = {
   artifactsDir?: string,
   selectorEngines?: SelectorEngine[],
   testIdAttributeName?: string,
+  signal: AbortSignal | undefined,
 };
 export type ElectronLaunchOptions = {
   executablePath?: string,
@@ -2258,6 +2380,7 @@ export type ElectronApplicationConsoleEvent = {
 };
 export type ElectronApplicationBrowserWindowParams = {
   page: PageChannel,
+  signal: AbortSignal | undefined,
 };
 export type ElectronApplicationBrowserWindowOptions = {
 
@@ -2269,6 +2392,7 @@ export type ElectronApplicationEvaluateExpressionParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type ElectronApplicationEvaluateExpressionOptions = {
   isFunction?: boolean,
@@ -2280,6 +2404,7 @@ export type ElectronApplicationEvaluateExpressionHandleParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type ElectronApplicationEvaluateExpressionHandleOptions = {
   isFunction?: boolean,
@@ -2290,6 +2415,7 @@ export type ElectronApplicationEvaluateExpressionHandleResult = {
 export type ElectronApplicationUpdateSubscriptionParams = {
   event: 'console',
   enabled: boolean,
+  signal: AbortSignal | undefined,
 };
 export type ElectronApplicationUpdateSubscriptionOptions = {
 
@@ -2322,7 +2448,7 @@ export interface FrameChannel extends FrameEventTarget, Channel {
   blur(params: FrameBlurParams, progress?: Progress): Promise<FrameBlurResult>;
   check(params: FrameCheckParams, progress?: Progress): Promise<FrameCheckResult>;
   click(params: FrameClickParams, progress?: Progress): Promise<FrameClickResult>;
-  content(params?: FrameContentParams, progress?: Progress): Promise<FrameContentResult>;
+  content(params: FrameContentParams, progress?: Progress): Promise<FrameContentResult>;
   dragAndDrop(params: FrameDragAndDropParams, progress?: Progress): Promise<FrameDragAndDropResult>;
   drop(params: FrameDropParams, progress?: Progress): Promise<FrameDropResult>;
   dblclick(params: FrameDblclickParams, progress?: Progress): Promise<FrameDblclickResult>;
@@ -2331,7 +2457,7 @@ export interface FrameChannel extends FrameEventTarget, Channel {
   evaluateExpressionHandle(params: FrameEvaluateExpressionHandleParams, progress?: Progress): Promise<FrameEvaluateExpressionHandleResult>;
   fill(params: FrameFillParams, progress?: Progress): Promise<FrameFillResult>;
   focus(params: FrameFocusParams, progress?: Progress): Promise<FrameFocusResult>;
-  frameElement(params?: FrameFrameElementParams, progress?: Progress): Promise<FrameFrameElementResult>;
+  frameElement(params: FrameFrameElementParams, progress?: Progress): Promise<FrameFrameElementResult>;
   resolveSelector(params: FrameResolveSelectorParams, progress?: Progress): Promise<FrameResolveSelectorResult>;
   highlight(params: FrameHighlightParams, progress?: Progress): Promise<FrameHighlightResult>;
   hideHighlight(params: FrameHideHighlightParams, progress?: Progress): Promise<FrameHideHighlightResult>;
@@ -2356,7 +2482,7 @@ export interface FrameChannel extends FrameEventTarget, Channel {
   setInputFiles(params: FrameSetInputFilesParams, progress?: Progress): Promise<FrameSetInputFilesResult>;
   tap(params: FrameTapParams, progress?: Progress): Promise<FrameTapResult>;
   textContent(params: FrameTextContentParams, progress?: Progress): Promise<FrameTextContentResult>;
-  title(params?: FrameTitleParams, progress?: Progress): Promise<FrameTitleResult>;
+  title(params: FrameTitleParams, progress?: Progress): Promise<FrameTitleResult>;
   type(params: FrameTypeParams, progress?: Progress): Promise<FrameTypeResult>;
   uncheck(params: FrameUncheckParams, progress?: Progress): Promise<FrameUncheckResult>;
   waitForTimeout(params: FrameWaitForTimeoutParams, progress?: Progress): Promise<FrameWaitForTimeoutResult>;
@@ -2382,6 +2508,7 @@ export type FrameEvalOnSelectorParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type FrameEvalOnSelectorOptions = {
   strict?: boolean,
@@ -2395,6 +2522,7 @@ export type FrameEvalOnSelectorAllParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type FrameEvalOnSelectorAllOptions = {
   isFunction?: boolean,
@@ -2406,6 +2534,7 @@ export type FrameAddScriptTagParams = {
   url?: string,
   content?: string,
   type?: string,
+  signal: AbortSignal | undefined,
 };
 export type FrameAddScriptTagOptions = {
   url?: string,
@@ -2418,6 +2547,7 @@ export type FrameAddScriptTagResult = {
 export type FrameAddStyleTagParams = {
   url?: string,
   content?: string,
+  signal: AbortSignal | undefined,
 };
 export type FrameAddStyleTagOptions = {
   url?: string,
@@ -2433,6 +2563,7 @@ export type FrameAriaSnapshotParams = {
   depth?: number,
   boxes?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameAriaSnapshotOptions = {
   mode?: 'ai' | 'default',
@@ -2448,6 +2579,7 @@ export type FrameBlurParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameBlurOptions = {
   strict?: boolean,
@@ -2460,6 +2592,7 @@ export type FrameCheckParams = {
   position?: Point,
   timeout: number,
   trial?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type FrameCheckOptions = {
   strict?: boolean,
@@ -2481,6 +2614,7 @@ export type FrameClickParams = {
   timeout: number,
   trial?: boolean,
   steps?: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameClickOptions = {
   strict?: boolean,
@@ -2495,7 +2629,9 @@ export type FrameClickOptions = {
   steps?: number,
 };
 export type FrameClickResult = void;
-export type FrameContentParams = {};
+export type FrameContentParams = {
+  signal: AbortSignal | undefined,
+};
 export type FrameContentOptions = {};
 export type FrameContentResult = {
   value: string,
@@ -2510,6 +2646,7 @@ export type FrameDragAndDropParams = {
   targetPosition?: Point,
   strict?: boolean,
   steps?: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameDragAndDropOptions = {
   force?: boolean,
@@ -2536,6 +2673,7 @@ export type FrameDropParams = {
     value: string,
   }[],
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameDropOptions = {
   strict?: boolean,
@@ -2564,6 +2702,7 @@ export type FrameDblclickParams = {
   timeout: number,
   trial?: boolean,
   steps?: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameDblclickOptions = {
   strict?: boolean,
@@ -2582,6 +2721,7 @@ export type FrameDispatchEventParams = {
   type: string,
   eventInit: SerializedArgument,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameDispatchEventOptions = {
   strict?: boolean,
@@ -2591,6 +2731,7 @@ export type FrameEvaluateExpressionParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type FrameEvaluateExpressionOptions = {
   isFunction?: boolean,
@@ -2602,6 +2743,7 @@ export type FrameEvaluateExpressionHandleParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type FrameEvaluateExpressionHandleOptions = {
   isFunction?: boolean,
@@ -2615,6 +2757,7 @@ export type FrameFillParams = {
   value: string,
   force?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameFillOptions = {
   strict?: boolean,
@@ -2625,18 +2768,22 @@ export type FrameFocusParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameFocusOptions = {
   strict?: boolean,
 };
 export type FrameFocusResult = void;
-export type FrameFrameElementParams = {};
+export type FrameFrameElementParams = {
+  signal: AbortSignal | undefined,
+};
 export type FrameFrameElementOptions = {};
 export type FrameFrameElementResult = {
   element: ElementHandleChannel,
 };
 export type FrameResolveSelectorParams = {
   selector: string,
+  signal: AbortSignal | undefined,
 };
 export type FrameResolveSelectorOptions = {
 
@@ -2647,6 +2794,7 @@ export type FrameResolveSelectorResult = {
 export type FrameHighlightParams = {
   selector: string,
   style?: string,
+  signal: AbortSignal | undefined,
 };
 export type FrameHighlightOptions = {
   style?: string,
@@ -2654,6 +2802,7 @@ export type FrameHighlightOptions = {
 export type FrameHighlightResult = void;
 export type FrameHideHighlightParams = {
   selector: string,
+  signal: AbortSignal | undefined,
 };
 export type FrameHideHighlightOptions = {
 
@@ -2664,6 +2813,7 @@ export type FrameGetAttributeParams = {
   strict?: boolean,
   name: string,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameGetAttributeOptions = {
   strict?: boolean,
@@ -2676,6 +2826,7 @@ export type FrameGotoParams = {
   timeout: number,
   waitUntil?: LifecycleEvent,
   referer?: string,
+  signal: AbortSignal | undefined,
 };
 export type FrameGotoOptions = {
   waitUntil?: LifecycleEvent,
@@ -2692,6 +2843,7 @@ export type FrameHoverParams = {
   position?: Point,
   timeout: number,
   trial?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type FrameHoverOptions = {
   strict?: boolean,
@@ -2705,6 +2857,7 @@ export type FrameInnerHTMLParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameInnerHTMLOptions = {
   strict?: boolean,
@@ -2716,6 +2869,7 @@ export type FrameInnerTextParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameInnerTextOptions = {
   strict?: boolean,
@@ -2727,6 +2881,7 @@ export type FrameInputValueParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameInputValueOptions = {
   strict?: boolean,
@@ -2738,6 +2893,7 @@ export type FrameIsCheckedParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameIsCheckedOptions = {
   strict?: boolean,
@@ -2749,6 +2905,7 @@ export type FrameIsDisabledParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameIsDisabledOptions = {
   strict?: boolean,
@@ -2760,6 +2917,7 @@ export type FrameIsEnabledParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameIsEnabledOptions = {
   strict?: boolean,
@@ -2770,6 +2928,7 @@ export type FrameIsEnabledResult = {
 export type FrameIsHiddenParams = {
   selector: string,
   strict?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type FrameIsHiddenOptions = {
   strict?: boolean,
@@ -2780,6 +2939,7 @@ export type FrameIsHiddenResult = {
 export type FrameIsVisibleParams = {
   selector: string,
   strict?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type FrameIsVisibleOptions = {
   strict?: boolean,
@@ -2791,6 +2951,7 @@ export type FrameIsEditableParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameIsEditableOptions = {
   strict?: boolean,
@@ -2805,6 +2966,7 @@ export type FramePressParams = {
   delay?: number,
   noWaitAfter?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FramePressOptions = {
   strict?: boolean,
@@ -2815,6 +2977,7 @@ export type FramePressResult = void;
 export type FrameQuerySelectorParams = {
   selector: string,
   strict?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type FrameQuerySelectorOptions = {
   strict?: boolean,
@@ -2824,6 +2987,7 @@ export type FrameQuerySelectorResult = {
 };
 export type FrameQuerySelectorAllParams = {
   selector: string,
+  signal: AbortSignal | undefined,
 };
 export type FrameQuerySelectorAllOptions = {
 
@@ -2833,6 +2997,7 @@ export type FrameQuerySelectorAllResult = {
 };
 export type FrameQueryCountParams = {
   selector: string,
+  signal: AbortSignal | undefined,
 };
 export type FrameQueryCountOptions = {
 
@@ -2852,6 +3017,7 @@ export type FrameSelectOptionParams = {
   }[],
   force?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameSelectOptionOptions = {
   strict?: boolean,
@@ -2871,6 +3037,7 @@ export type FrameSetContentParams = {
   html: string,
   timeout: number,
   waitUntil?: LifecycleEvent,
+  signal: AbortSignal | undefined,
 };
 export type FrameSetContentOptions = {
   waitUntil?: LifecycleEvent,
@@ -2889,6 +3056,7 @@ export type FrameSetInputFilesParams = {
   localPaths?: string[],
   streams?: WritableStreamChannel[],
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameSetInputFilesOptions = {
   strict?: boolean,
@@ -2911,6 +3079,7 @@ export type FrameTapParams = {
   position?: Point,
   timeout: number,
   trial?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type FrameTapOptions = {
   strict?: boolean,
@@ -2924,6 +3093,7 @@ export type FrameTextContentParams = {
   selector: string,
   strict?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameTextContentOptions = {
   strict?: boolean,
@@ -2931,7 +3101,9 @@ export type FrameTextContentOptions = {
 export type FrameTextContentResult = {
   value?: string,
 };
-export type FrameTitleParams = {};
+export type FrameTitleParams = {
+  signal: AbortSignal | undefined,
+};
 export type FrameTitleOptions = {};
 export type FrameTitleResult = {
   value: string,
@@ -2942,6 +3114,7 @@ export type FrameTypeParams = {
   text: string,
   delay?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameTypeOptions = {
   strict?: boolean,
@@ -2955,6 +3128,7 @@ export type FrameUncheckParams = {
   position?: Point,
   timeout: number,
   trial?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type FrameUncheckOptions = {
   strict?: boolean,
@@ -2965,6 +3139,7 @@ export type FrameUncheckOptions = {
 export type FrameUncheckResult = void;
 export type FrameWaitForTimeoutParams = {
   waitTimeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameWaitForTimeoutOptions = {
 
@@ -2976,6 +3151,7 @@ export type FrameWaitForFunctionParams = {
   arg: SerializedArgument,
   timeout: number,
   pollingInterval?: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameWaitForFunctionOptions = {
   isFunction?: boolean,
@@ -2990,6 +3166,7 @@ export type FrameWaitForSelectorParams = {
   timeout: number,
   state?: 'attached' | 'detached' | 'visible' | 'hidden',
   omitReturnValue?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type FrameWaitForSelectorOptions = {
   strict?: boolean,
@@ -3010,6 +3187,7 @@ export type FrameExpectParams = {
   useInnerText?: boolean,
   isNot: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type FrameExpectOptions = {
   selector?: string,
@@ -3044,23 +3222,26 @@ export interface JSHandleEventTarget {
 }
 export interface JSHandleChannel extends JSHandleEventTarget, Channel {
   _type_JSHandle: boolean;
-  dispose(params?: JSHandleDisposeParams, progress?: Progress): Promise<JSHandleDisposeResult>;
+  dispose(params: JSHandleDisposeParams, progress?: Progress): Promise<JSHandleDisposeResult>;
   evaluateExpression(params: JSHandleEvaluateExpressionParams, progress?: Progress): Promise<JSHandleEvaluateExpressionResult>;
   evaluateExpressionHandle(params: JSHandleEvaluateExpressionHandleParams, progress?: Progress): Promise<JSHandleEvaluateExpressionHandleResult>;
-  getPropertyList(params?: JSHandleGetPropertyListParams, progress?: Progress): Promise<JSHandleGetPropertyListResult>;
+  getPropertyList(params: JSHandleGetPropertyListParams, progress?: Progress): Promise<JSHandleGetPropertyListResult>;
   getProperty(params: JSHandleGetPropertyParams, progress?: Progress): Promise<JSHandleGetPropertyResult>;
-  jsonValue(params?: JSHandleJsonValueParams, progress?: Progress): Promise<JSHandleJsonValueResult>;
+  jsonValue(params: JSHandleJsonValueParams, progress?: Progress): Promise<JSHandleJsonValueResult>;
 }
 export type JSHandlePreviewUpdatedEvent = {
   preview: string,
 };
-export type JSHandleDisposeParams = {};
+export type JSHandleDisposeParams = {
+  signal: AbortSignal | undefined,
+};
 export type JSHandleDisposeOptions = {};
 export type JSHandleDisposeResult = void;
 export type JSHandleEvaluateExpressionParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type JSHandleEvaluateExpressionOptions = {
   isFunction?: boolean,
@@ -3072,6 +3253,7 @@ export type JSHandleEvaluateExpressionHandleParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type JSHandleEvaluateExpressionHandleOptions = {
   isFunction?: boolean,
@@ -3079,7 +3261,9 @@ export type JSHandleEvaluateExpressionHandleOptions = {
 export type JSHandleEvaluateExpressionHandleResult = {
   handle: JSHandleChannel,
 };
-export type JSHandleGetPropertyListParams = {};
+export type JSHandleGetPropertyListParams = {
+  signal: AbortSignal | undefined,
+};
 export type JSHandleGetPropertyListOptions = {};
 export type JSHandleGetPropertyListResult = {
   properties: {
@@ -3089,6 +3273,7 @@ export type JSHandleGetPropertyListResult = {
 };
 export type JSHandleGetPropertyParams = {
   name: string,
+  signal: AbortSignal | undefined,
 };
 export type JSHandleGetPropertyOptions = {
 
@@ -3096,7 +3281,9 @@ export type JSHandleGetPropertyOptions = {
 export type JSHandleGetPropertyResult = {
   handle: JSHandleChannel,
 };
-export type JSHandleJsonValueParams = {};
+export type JSHandleJsonValueParams = {
+  signal: AbortSignal | undefined,
+};
 export type JSHandleJsonValueOptions = {};
 export type JSHandleJsonValueResult = {
   value: SerializedValue,
@@ -3114,26 +3301,26 @@ export interface ElementHandleChannel extends ElementHandleEventTarget, JSHandle
   _type_ElementHandle: boolean;
   evalOnSelector(params: ElementHandleEvalOnSelectorParams, progress?: Progress): Promise<ElementHandleEvalOnSelectorResult>;
   evalOnSelectorAll(params: ElementHandleEvalOnSelectorAllParams, progress?: Progress): Promise<ElementHandleEvalOnSelectorAllResult>;
-  boundingBox(params?: ElementHandleBoundingBoxParams, progress?: Progress): Promise<ElementHandleBoundingBoxResult>;
+  boundingBox(params: ElementHandleBoundingBoxParams, progress?: Progress): Promise<ElementHandleBoundingBoxResult>;
   check(params: ElementHandleCheckParams, progress?: Progress): Promise<ElementHandleCheckResult>;
   click(params: ElementHandleClickParams, progress?: Progress): Promise<ElementHandleClickResult>;
-  contentFrame(params?: ElementHandleContentFrameParams, progress?: Progress): Promise<ElementHandleContentFrameResult>;
+  contentFrame(params: ElementHandleContentFrameParams, progress?: Progress): Promise<ElementHandleContentFrameResult>;
   dblclick(params: ElementHandleDblclickParams, progress?: Progress): Promise<ElementHandleDblclickResult>;
   dispatchEvent(params: ElementHandleDispatchEventParams, progress?: Progress): Promise<ElementHandleDispatchEventResult>;
   fill(params: ElementHandleFillParams, progress?: Progress): Promise<ElementHandleFillResult>;
-  focus(params?: ElementHandleFocusParams, progress?: Progress): Promise<ElementHandleFocusResult>;
+  focus(params: ElementHandleFocusParams, progress?: Progress): Promise<ElementHandleFocusResult>;
   getAttribute(params: ElementHandleGetAttributeParams, progress?: Progress): Promise<ElementHandleGetAttributeResult>;
   hover(params: ElementHandleHoverParams, progress?: Progress): Promise<ElementHandleHoverResult>;
-  innerHTML(params?: ElementHandleInnerHTMLParams, progress?: Progress): Promise<ElementHandleInnerHTMLResult>;
-  innerText(params?: ElementHandleInnerTextParams, progress?: Progress): Promise<ElementHandleInnerTextResult>;
-  inputValue(params?: ElementHandleInputValueParams, progress?: Progress): Promise<ElementHandleInputValueResult>;
-  isChecked(params?: ElementHandleIsCheckedParams, progress?: Progress): Promise<ElementHandleIsCheckedResult>;
-  isDisabled(params?: ElementHandleIsDisabledParams, progress?: Progress): Promise<ElementHandleIsDisabledResult>;
-  isEditable(params?: ElementHandleIsEditableParams, progress?: Progress): Promise<ElementHandleIsEditableResult>;
-  isEnabled(params?: ElementHandleIsEnabledParams, progress?: Progress): Promise<ElementHandleIsEnabledResult>;
-  isHidden(params?: ElementHandleIsHiddenParams, progress?: Progress): Promise<ElementHandleIsHiddenResult>;
-  isVisible(params?: ElementHandleIsVisibleParams, progress?: Progress): Promise<ElementHandleIsVisibleResult>;
-  ownerFrame(params?: ElementHandleOwnerFrameParams, progress?: Progress): Promise<ElementHandleOwnerFrameResult>;
+  innerHTML(params: ElementHandleInnerHTMLParams, progress?: Progress): Promise<ElementHandleInnerHTMLResult>;
+  innerText(params: ElementHandleInnerTextParams, progress?: Progress): Promise<ElementHandleInnerTextResult>;
+  inputValue(params: ElementHandleInputValueParams, progress?: Progress): Promise<ElementHandleInputValueResult>;
+  isChecked(params: ElementHandleIsCheckedParams, progress?: Progress): Promise<ElementHandleIsCheckedResult>;
+  isDisabled(params: ElementHandleIsDisabledParams, progress?: Progress): Promise<ElementHandleIsDisabledResult>;
+  isEditable(params: ElementHandleIsEditableParams, progress?: Progress): Promise<ElementHandleIsEditableResult>;
+  isEnabled(params: ElementHandleIsEnabledParams, progress?: Progress): Promise<ElementHandleIsEnabledResult>;
+  isHidden(params: ElementHandleIsHiddenParams, progress?: Progress): Promise<ElementHandleIsHiddenResult>;
+  isVisible(params: ElementHandleIsVisibleParams, progress?: Progress): Promise<ElementHandleIsVisibleResult>;
+  ownerFrame(params: ElementHandleOwnerFrameParams, progress?: Progress): Promise<ElementHandleOwnerFrameResult>;
   press(params: ElementHandlePressParams, progress?: Progress): Promise<ElementHandlePressResult>;
   querySelector(params: ElementHandleQuerySelectorParams, progress?: Progress): Promise<ElementHandleQuerySelectorResult>;
   querySelectorAll(params: ElementHandleQuerySelectorAllParams, progress?: Progress): Promise<ElementHandleQuerySelectorAllResult>;
@@ -3143,7 +3330,7 @@ export interface ElementHandleChannel extends ElementHandleEventTarget, JSHandle
   selectText(params: ElementHandleSelectTextParams, progress?: Progress): Promise<ElementHandleSelectTextResult>;
   setInputFiles(params: ElementHandleSetInputFilesParams, progress?: Progress): Promise<ElementHandleSetInputFilesResult>;
   tap(params: ElementHandleTapParams, progress?: Progress): Promise<ElementHandleTapResult>;
-  textContent(params?: ElementHandleTextContentParams, progress?: Progress): Promise<ElementHandleTextContentResult>;
+  textContent(params: ElementHandleTextContentParams, progress?: Progress): Promise<ElementHandleTextContentResult>;
   type(params: ElementHandleTypeParams, progress?: Progress): Promise<ElementHandleTypeResult>;
   uncheck(params: ElementHandleUncheckParams, progress?: Progress): Promise<ElementHandleUncheckResult>;
   waitForElementState(params: ElementHandleWaitForElementStateParams, progress?: Progress): Promise<ElementHandleWaitForElementStateResult>;
@@ -3155,6 +3342,7 @@ export type ElementHandleEvalOnSelectorParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleEvalOnSelectorOptions = {
   strict?: boolean,
@@ -3168,6 +3356,7 @@ export type ElementHandleEvalOnSelectorAllParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleEvalOnSelectorAllOptions = {
   isFunction?: boolean,
@@ -3175,7 +3364,9 @@ export type ElementHandleEvalOnSelectorAllOptions = {
 export type ElementHandleEvalOnSelectorAllResult = {
   value: SerializedValue,
 };
-export type ElementHandleBoundingBoxParams = {};
+export type ElementHandleBoundingBoxParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleBoundingBoxOptions = {};
 export type ElementHandleBoundingBoxResult = {
   value?: Rect,
@@ -3185,6 +3376,7 @@ export type ElementHandleCheckParams = {
   position?: Point,
   timeout: number,
   trial?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleCheckOptions = {
   force?: boolean,
@@ -3203,6 +3395,7 @@ export type ElementHandleClickParams = {
   timeout: number,
   trial?: boolean,
   steps?: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleClickOptions = {
   force?: boolean,
@@ -3216,7 +3409,9 @@ export type ElementHandleClickOptions = {
   steps?: number,
 };
 export type ElementHandleClickResult = void;
-export type ElementHandleContentFrameParams = {};
+export type ElementHandleContentFrameParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleContentFrameOptions = {};
 export type ElementHandleContentFrameResult = {
   frame?: FrameChannel,
@@ -3230,6 +3425,7 @@ export type ElementHandleDblclickParams = {
   timeout: number,
   trial?: boolean,
   steps?: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleDblclickOptions = {
   force?: boolean,
@@ -3244,6 +3440,7 @@ export type ElementHandleDblclickResult = void;
 export type ElementHandleDispatchEventParams = {
   type: string,
   eventInit: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleDispatchEventOptions = {
 
@@ -3253,16 +3450,20 @@ export type ElementHandleFillParams = {
   value: string,
   force?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleFillOptions = {
   force?: boolean,
 };
 export type ElementHandleFillResult = void;
-export type ElementHandleFocusParams = {};
+export type ElementHandleFocusParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleFocusOptions = {};
 export type ElementHandleFocusResult = void;
 export type ElementHandleGetAttributeParams = {
   name: string,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleGetAttributeOptions = {
 
@@ -3276,6 +3477,7 @@ export type ElementHandleHoverParams = {
   position?: Point,
   timeout: number,
   trial?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleHoverOptions = {
   force?: boolean,
@@ -3284,52 +3486,72 @@ export type ElementHandleHoverOptions = {
   trial?: boolean,
 };
 export type ElementHandleHoverResult = void;
-export type ElementHandleInnerHTMLParams = {};
+export type ElementHandleInnerHTMLParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleInnerHTMLOptions = {};
 export type ElementHandleInnerHTMLResult = {
   value: string,
 };
-export type ElementHandleInnerTextParams = {};
+export type ElementHandleInnerTextParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleInnerTextOptions = {};
 export type ElementHandleInnerTextResult = {
   value: string,
 };
-export type ElementHandleInputValueParams = {};
+export type ElementHandleInputValueParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleInputValueOptions = {};
 export type ElementHandleInputValueResult = {
   value: string,
 };
-export type ElementHandleIsCheckedParams = {};
+export type ElementHandleIsCheckedParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleIsCheckedOptions = {};
 export type ElementHandleIsCheckedResult = {
   value: boolean,
 };
-export type ElementHandleIsDisabledParams = {};
+export type ElementHandleIsDisabledParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleIsDisabledOptions = {};
 export type ElementHandleIsDisabledResult = {
   value: boolean,
 };
-export type ElementHandleIsEditableParams = {};
+export type ElementHandleIsEditableParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleIsEditableOptions = {};
 export type ElementHandleIsEditableResult = {
   value: boolean,
 };
-export type ElementHandleIsEnabledParams = {};
+export type ElementHandleIsEnabledParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleIsEnabledOptions = {};
 export type ElementHandleIsEnabledResult = {
   value: boolean,
 };
-export type ElementHandleIsHiddenParams = {};
+export type ElementHandleIsHiddenParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleIsHiddenOptions = {};
 export type ElementHandleIsHiddenResult = {
   value: boolean,
 };
-export type ElementHandleIsVisibleParams = {};
+export type ElementHandleIsVisibleParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleIsVisibleOptions = {};
 export type ElementHandleIsVisibleResult = {
   value: boolean,
 };
-export type ElementHandleOwnerFrameParams = {};
+export type ElementHandleOwnerFrameParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleOwnerFrameOptions = {};
 export type ElementHandleOwnerFrameResult = {
   frame?: FrameChannel,
@@ -3339,6 +3561,7 @@ export type ElementHandlePressParams = {
   delay?: number,
   timeout: number,
   noWaitAfter?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandlePressOptions = {
   delay?: number,
@@ -3348,6 +3571,7 @@ export type ElementHandlePressResult = void;
 export type ElementHandleQuerySelectorParams = {
   selector: string,
   strict?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleQuerySelectorOptions = {
   strict?: boolean,
@@ -3357,6 +3581,7 @@ export type ElementHandleQuerySelectorResult = {
 };
 export type ElementHandleQuerySelectorAllParams = {
   selector: string,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleQuerySelectorAllOptions = {
 
@@ -3378,6 +3603,7 @@ export type ElementHandleScreenshotParams = {
   }[],
   maskColor?: string,
   style?: string,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleScreenshotOptions = {
   type?: 'png' | 'jpeg',
@@ -3398,6 +3624,7 @@ export type ElementHandleScreenshotResult = {
 };
 export type ElementHandleScrollIntoViewIfNeededParams = {
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleScrollIntoViewIfNeededOptions = {
 
@@ -3413,6 +3640,7 @@ export type ElementHandleSelectOptionParams = {
   }[],
   force?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleSelectOptionOptions = {
   elements?: ElementHandleChannel[],
@@ -3430,6 +3658,7 @@ export type ElementHandleSelectOptionResult = {
 export type ElementHandleSelectTextParams = {
   force?: boolean,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleSelectTextOptions = {
   force?: boolean,
@@ -3446,6 +3675,7 @@ export type ElementHandleSetInputFilesParams = {
   localPaths?: string[],
   streams?: WritableStreamChannel[],
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleSetInputFilesOptions = {
   payloads?: {
@@ -3465,6 +3695,7 @@ export type ElementHandleTapParams = {
   position?: Point,
   timeout: number,
   trial?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleTapOptions = {
   force?: boolean,
@@ -3473,7 +3704,9 @@ export type ElementHandleTapOptions = {
   trial?: boolean,
 };
 export type ElementHandleTapResult = void;
-export type ElementHandleTextContentParams = {};
+export type ElementHandleTextContentParams = {
+  signal: AbortSignal | undefined,
+};
 export type ElementHandleTextContentOptions = {};
 export type ElementHandleTextContentResult = {
   value?: string,
@@ -3482,6 +3715,7 @@ export type ElementHandleTypeParams = {
   text: string,
   delay?: number,
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleTypeOptions = {
   delay?: number,
@@ -3492,6 +3726,7 @@ export type ElementHandleUncheckParams = {
   position?: Point,
   timeout: number,
   trial?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleUncheckOptions = {
   force?: boolean,
@@ -3502,6 +3737,7 @@ export type ElementHandleUncheckResult = void;
 export type ElementHandleWaitForElementStateParams = {
   state: 'visible' | 'hidden' | 'stable' | 'enabled' | 'disabled' | 'editable',
   timeout: number,
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleWaitForElementStateOptions = {
 
@@ -3512,6 +3748,7 @@ export type ElementHandleWaitForSelectorParams = {
   strict?: boolean,
   timeout: number,
   state?: 'attached' | 'detached' | 'visible' | 'hidden',
+  signal: AbortSignal | undefined,
 };
 export type ElementHandleWaitForSelectorOptions = {
   strict?: boolean,
@@ -3567,6 +3804,7 @@ export type LocalUtilsZipParams = {
   mode: 'write' | 'append',
   includeSources: boolean,
   additionalSources?: string[],
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsZipOptions = {
   stacksId?: string,
@@ -3575,6 +3813,7 @@ export type LocalUtilsZipOptions = {
 export type LocalUtilsZipResult = void;
 export type LocalUtilsHarOpenParams = {
   file: string,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsHarOpenOptions = {
 
@@ -3590,6 +3829,7 @@ export type LocalUtilsHarLookupParams = {
   headers: NameValue[],
   postData?: Binary,
   isNavigationRequest: boolean,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsHarLookupOptions = {
   postData?: Binary,
@@ -3604,6 +3844,7 @@ export type LocalUtilsHarLookupResult = {
 };
 export type LocalUtilsHarCloseParams = {
   harId: string,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsHarCloseOptions = {
 
@@ -3613,6 +3854,7 @@ export type LocalUtilsHarUnzipParams = {
   zipFile: string,
   harFile: string,
   resourcesDir?: string,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsHarUnzipOptions = {
   resourcesDir?: string,
@@ -3625,6 +3867,7 @@ export type LocalUtilsConnectParams = {
   slowMo?: number,
   timeout: number,
   socksProxyRedirectPortForTest?: number,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsConnectOptions = {
   headers?: any,
@@ -3640,6 +3883,7 @@ export type LocalUtilsTracingStartedParams = {
   tracesDir?: string,
   traceName: string,
   live?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsTracingStartedOptions = {
   tracesDir?: string,
@@ -3650,6 +3894,7 @@ export type LocalUtilsTracingStartedResult = {
 };
 export type LocalUtilsAddStackToTracingNoReplyParams = {
   callData: ClientSideCallMetadata,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsAddStackToTracingNoReplyOptions = {
 
@@ -3657,6 +3902,7 @@ export type LocalUtilsAddStackToTracingNoReplyOptions = {
 export type LocalUtilsAddStackToTracingNoReplyResult = void;
 export type LocalUtilsTraceDiscardedParams = {
   stacksId: string,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsTraceDiscardedOptions = {
 
@@ -3666,6 +3912,7 @@ export type LocalUtilsGlobToRegexParams = {
   glob: string,
   baseURL?: string,
   webSocketUrl?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type LocalUtilsGlobToRegexOptions = {
   baseURL?: string,
@@ -3721,15 +3968,19 @@ export interface RequestEventTarget {
 }
 export interface RequestChannel extends RequestEventTarget, Channel {
   _type_Request: boolean;
-  response(params?: RequestResponseParams, progress?: Progress): Promise<RequestResponseResult>;
-  rawRequestHeaders(params?: RequestRawRequestHeadersParams, progress?: Progress): Promise<RequestRawRequestHeadersResult>;
+  response(params: RequestResponseParams, progress?: Progress): Promise<RequestResponseResult>;
+  rawRequestHeaders(params: RequestRawRequestHeadersParams, progress?: Progress): Promise<RequestRawRequestHeadersResult>;
 }
-export type RequestResponseParams = {};
+export type RequestResponseParams = {
+  signal: AbortSignal | undefined,
+};
 export type RequestResponseOptions = {};
 export type RequestResponseResult = {
   response?: ResponseChannel,
 };
-export type RequestRawRequestHeadersParams = {};
+export type RequestRawRequestHeadersParams = {
+  signal: AbortSignal | undefined,
+};
 export type RequestRawRequestHeadersOptions = {};
 export type RequestRawRequestHeadersResult = {
   headers: NameValue[],
@@ -3753,6 +4004,7 @@ export interface RouteChannel extends RouteEventTarget, Channel {
 }
 export type RouteRedirectNavigationRequestParams = {
   url: string,
+  signal: AbortSignal | undefined,
 };
 export type RouteRedirectNavigationRequestOptions = {
 
@@ -3760,6 +4012,7 @@ export type RouteRedirectNavigationRequestOptions = {
 export type RouteRedirectNavigationRequestResult = void;
 export type RouteAbortParams = {
   errorCode?: string,
+  signal: AbortSignal | undefined,
 };
 export type RouteAbortOptions = {
   errorCode?: string,
@@ -3771,6 +4024,7 @@ export type RouteContinueParams = {
   headers?: NameValue[],
   postData?: Binary,
   isFallback: boolean,
+  signal: AbortSignal | undefined,
 };
 export type RouteContinueOptions = {
   url?: string,
@@ -3785,6 +4039,7 @@ export type RouteFulfillParams = {
   body?: string,
   isBase64?: boolean,
   fetchResponseUid?: string,
+  signal: AbortSignal | undefined,
 };
 export type RouteFulfillOptions = {
   status?: number,
@@ -3811,8 +4066,8 @@ export interface WebSocketRouteEventTarget {
 }
 export interface WebSocketRouteChannel extends WebSocketRouteEventTarget, Channel {
   _type_WebSocketRoute: boolean;
-  connect(params?: WebSocketRouteConnectParams, progress?: Progress): Promise<WebSocketRouteConnectResult>;
-  ensureOpened(params?: WebSocketRouteEnsureOpenedParams, progress?: Progress): Promise<WebSocketRouteEnsureOpenedResult>;
+  connect(params: WebSocketRouteConnectParams, progress?: Progress): Promise<WebSocketRouteConnectResult>;
+  ensureOpened(params: WebSocketRouteEnsureOpenedParams, progress?: Progress): Promise<WebSocketRouteEnsureOpenedResult>;
   sendToPage(params: WebSocketRouteSendToPageParams, progress?: Progress): Promise<WebSocketRouteSendToPageResult>;
   sendToServer(params: WebSocketRouteSendToServerParams, progress?: Progress): Promise<WebSocketRouteSendToServerResult>;
   closePage(params: WebSocketRouteClosePageParams, progress?: Progress): Promise<WebSocketRouteClosePageResult>;
@@ -3836,15 +4091,20 @@ export type WebSocketRouteCloseServerEvent = {
   reason?: string,
   wasClean: boolean,
 };
-export type WebSocketRouteConnectParams = {};
+export type WebSocketRouteConnectParams = {
+  signal: AbortSignal | undefined,
+};
 export type WebSocketRouteConnectOptions = {};
 export type WebSocketRouteConnectResult = void;
-export type WebSocketRouteEnsureOpenedParams = {};
+export type WebSocketRouteEnsureOpenedParams = {
+  signal: AbortSignal | undefined,
+};
 export type WebSocketRouteEnsureOpenedOptions = {};
 export type WebSocketRouteEnsureOpenedResult = void;
 export type WebSocketRouteSendToPageParams = {
   message: string,
   isBase64: boolean,
+  signal: AbortSignal | undefined,
 };
 export type WebSocketRouteSendToPageOptions = {
 
@@ -3853,6 +4113,7 @@ export type WebSocketRouteSendToPageResult = void;
 export type WebSocketRouteSendToServerParams = {
   message: string,
   isBase64: boolean,
+  signal: AbortSignal | undefined,
 };
 export type WebSocketRouteSendToServerOptions = {
 
@@ -3862,6 +4123,7 @@ export type WebSocketRouteClosePageParams = {
   code?: number,
   reason?: string,
   wasClean: boolean,
+  signal: AbortSignal | undefined,
 };
 export type WebSocketRouteClosePageOptions = {
   code?: number,
@@ -3872,6 +4134,7 @@ export type WebSocketRouteCloseServerParams = {
   code?: number,
   reason?: string,
   wasClean: boolean,
+  signal: AbortSignal | undefined,
 };
 export type WebSocketRouteCloseServerOptions = {
   code?: number,
@@ -3911,39 +4174,51 @@ export interface ResponseEventTarget {
 }
 export interface ResponseChannel extends ResponseEventTarget, Channel {
   _type_Response: boolean;
-  body(params?: ResponseBodyParams, progress?: Progress): Promise<ResponseBodyResult>;
-  securityDetails(params?: ResponseSecurityDetailsParams, progress?: Progress): Promise<ResponseSecurityDetailsResult>;
-  serverAddr(params?: ResponseServerAddrParams, progress?: Progress): Promise<ResponseServerAddrResult>;
-  rawResponseHeaders(params?: ResponseRawResponseHeadersParams, progress?: Progress): Promise<ResponseRawResponseHeadersResult>;
-  httpVersion(params?: ResponseHttpVersionParams, progress?: Progress): Promise<ResponseHttpVersionResult>;
-  sizes(params?: ResponseSizesParams, progress?: Progress): Promise<ResponseSizesResult>;
+  body(params: ResponseBodyParams, progress?: Progress): Promise<ResponseBodyResult>;
+  securityDetails(params: ResponseSecurityDetailsParams, progress?: Progress): Promise<ResponseSecurityDetailsResult>;
+  serverAddr(params: ResponseServerAddrParams, progress?: Progress): Promise<ResponseServerAddrResult>;
+  rawResponseHeaders(params: ResponseRawResponseHeadersParams, progress?: Progress): Promise<ResponseRawResponseHeadersResult>;
+  httpVersion(params: ResponseHttpVersionParams, progress?: Progress): Promise<ResponseHttpVersionResult>;
+  sizes(params: ResponseSizesParams, progress?: Progress): Promise<ResponseSizesResult>;
 }
-export type ResponseBodyParams = {};
+export type ResponseBodyParams = {
+  signal: AbortSignal | undefined,
+};
 export type ResponseBodyOptions = {};
 export type ResponseBodyResult = {
   binary: Binary,
 };
-export type ResponseSecurityDetailsParams = {};
+export type ResponseSecurityDetailsParams = {
+  signal: AbortSignal | undefined,
+};
 export type ResponseSecurityDetailsOptions = {};
 export type ResponseSecurityDetailsResult = {
   value?: SecurityDetails,
 };
-export type ResponseServerAddrParams = {};
+export type ResponseServerAddrParams = {
+  signal: AbortSignal | undefined,
+};
 export type ResponseServerAddrOptions = {};
 export type ResponseServerAddrResult = {
   value?: RemoteAddr,
 };
-export type ResponseRawResponseHeadersParams = {};
+export type ResponseRawResponseHeadersParams = {
+  signal: AbortSignal | undefined,
+};
 export type ResponseRawResponseHeadersOptions = {};
 export type ResponseRawResponseHeadersResult = {
   headers: NameValue[],
 };
-export type ResponseHttpVersionParams = {};
+export type ResponseHttpVersionParams = {
+  signal: AbortSignal | undefined,
+};
 export type ResponseHttpVersionOptions = {};
 export type ResponseHttpVersionResult = {
   value: string,
 };
-export type ResponseSizesParams = {};
+export type ResponseSizesParams = {
+  signal: AbortSignal | undefined,
+};
 export type ResponseSizesOptions = {};
 export type ResponseSizesResult = {
   sizes: RequestSizes,
@@ -4039,14 +4314,14 @@ export interface PageChannel extends PageEventTarget, Channel {
   _type_Page: boolean;
   addInitScript(params: PageAddInitScriptParams, progress?: Progress): Promise<PageAddInitScriptResult>;
   close(params: PageCloseParams, progress?: Progress): Promise<PageCloseResult>;
-  runBeforeUnload(params?: PageRunBeforeUnloadParams, progress?: Progress): Promise<PageRunBeforeUnloadResult>;
-  clearConsoleMessages(params?: PageClearConsoleMessagesParams, progress?: Progress): Promise<PageClearConsoleMessagesResult>;
+  runBeforeUnload(params: PageRunBeforeUnloadParams, progress?: Progress): Promise<PageRunBeforeUnloadResult>;
+  clearConsoleMessages(params: PageClearConsoleMessagesParams, progress?: Progress): Promise<PageClearConsoleMessagesResult>;
   consoleMessages(params: PageConsoleMessagesParams, progress?: Progress): Promise<PageConsoleMessagesResult>;
   emulateMedia(params: PageEmulateMediaParams, progress?: Progress): Promise<PageEmulateMediaResult>;
   exposeBinding(params: PageExposeBindingParams, progress?: Progress): Promise<PageExposeBindingResult>;
   goBack(params: PageGoBackParams, progress?: Progress): Promise<PageGoBackResult>;
   goForward(params: PageGoForwardParams, progress?: Progress): Promise<PageGoForwardResult>;
-  requestGC(params?: PageRequestGCParams, progress?: Progress): Promise<PageRequestGCResult>;
+  requestGC(params: PageRequestGCParams, progress?: Progress): Promise<PageRequestGCResult>;
   registerLocatorHandler(params: PageRegisterLocatorHandlerParams, progress?: Progress): Promise<PageRegisterLocatorHandlerResult>;
   resolveLocatorHandlerNoReply(params: PageResolveLocatorHandlerNoReplyParams, progress?: Progress): Promise<PageResolveLocatorHandlerNoReplyResult>;
   unregisterLocatorHandler(params: PageUnregisterLocatorHandlerParams, progress?: Progress): Promise<PageUnregisterLocatorHandlerResult>;
@@ -4068,26 +4343,26 @@ export interface PageChannel extends PageEventTarget, Channel {
   mouseClick(params: PageMouseClickParams, progress?: Progress): Promise<PageMouseClickResult>;
   mouseWheel(params: PageMouseWheelParams, progress?: Progress): Promise<PageMouseWheelResult>;
   touchscreenTap(params: PageTouchscreenTapParams, progress?: Progress): Promise<PageTouchscreenTapResult>;
-  clearPageErrors(params?: PageClearPageErrorsParams, progress?: Progress): Promise<PageClearPageErrorsResult>;
+  clearPageErrors(params: PageClearPageErrorsParams, progress?: Progress): Promise<PageClearPageErrorsResult>;
   pageErrors(params: PagePageErrorsParams, progress?: Progress): Promise<PagePageErrorsResult>;
   pdf(params: PagePdfParams, progress?: Progress): Promise<PagePdfResult>;
-  requests(params?: PageRequestsParams, progress?: Progress): Promise<PageRequestsResult>;
+  requests(params: PageRequestsParams, progress?: Progress): Promise<PageRequestsResult>;
   startJSCoverage(params: PageStartJSCoverageParams, progress?: Progress): Promise<PageStartJSCoverageResult>;
-  stopJSCoverage(params?: PageStopJSCoverageParams, progress?: Progress): Promise<PageStopJSCoverageResult>;
+  stopJSCoverage(params: PageStopJSCoverageParams, progress?: Progress): Promise<PageStopJSCoverageResult>;
   startCSSCoverage(params: PageStartCSSCoverageParams, progress?: Progress): Promise<PageStartCSSCoverageResult>;
-  stopCSSCoverage(params?: PageStopCSSCoverageParams, progress?: Progress): Promise<PageStopCSSCoverageResult>;
-  bringToFront(params?: PageBringToFrontParams, progress?: Progress): Promise<PageBringToFrontResult>;
-  pickLocator(params?: PagePickLocatorParams, progress?: Progress): Promise<PagePickLocatorResult>;
-  cancelPickLocator(params?: PageCancelPickLocatorParams, progress?: Progress): Promise<PageCancelPickLocatorResult>;
-  hideHighlight(params?: PageHideHighlightParams, progress?: Progress): Promise<PageHideHighlightResult>;
+  stopCSSCoverage(params: PageStopCSSCoverageParams, progress?: Progress): Promise<PageStopCSSCoverageResult>;
+  bringToFront(params: PageBringToFrontParams, progress?: Progress): Promise<PageBringToFrontResult>;
+  pickLocator(params: PagePickLocatorParams, progress?: Progress): Promise<PagePickLocatorResult>;
+  cancelPickLocator(params: PageCancelPickLocatorParams, progress?: Progress): Promise<PageCancelPickLocatorResult>;
+  hideHighlight(params: PageHideHighlightParams, progress?: Progress): Promise<PageHideHighlightResult>;
   screencastShowOverlay(params: PageScreencastShowOverlayParams, progress?: Progress): Promise<PageScreencastShowOverlayResult>;
   screencastRemoveOverlay(params: PageScreencastRemoveOverlayParams, progress?: Progress): Promise<PageScreencastRemoveOverlayResult>;
   screencastChapter(params: PageScreencastChapterParams, progress?: Progress): Promise<PageScreencastChapterResult>;
   screencastSetOverlayVisible(params: PageScreencastSetOverlayVisibleParams, progress?: Progress): Promise<PageScreencastSetOverlayVisibleResult>;
   screencastShowActions(params: PageScreencastShowActionsParams, progress?: Progress): Promise<PageScreencastShowActionsResult>;
-  screencastHideActions(params?: PageScreencastHideActionsParams, progress?: Progress): Promise<PageScreencastHideActionsResult>;
+  screencastHideActions(params: PageScreencastHideActionsParams, progress?: Progress): Promise<PageScreencastHideActionsResult>;
   screencastStart(params: PageScreencastStartParams, progress?: Progress): Promise<PageScreencastStartResult>;
-  screencastStop(params?: PageScreencastStopParams, progress?: Progress): Promise<PageScreencastStopResult>;
+  screencastStop(params: PageScreencastStopParams, progress?: Progress): Promise<PageScreencastStopResult>;
   updateSubscription(params: PageUpdateSubscriptionParams, progress?: Progress): Promise<PageUpdateSubscriptionResult>;
   setDockTile(params: PageSetDockTileParams, progress?: Progress): Promise<PageSetDockTileResult>;
   webStorageItems(params: PageWebStorageItemsParams, progress?: Progress): Promise<PageWebStorageItemsResult>;
@@ -4145,6 +4420,7 @@ export type PageWorkerEvent = {
 };
 export type PageAddInitScriptParams = {
   source: string,
+  signal: AbortSignal | undefined,
 };
 export type PageAddInitScriptOptions = {
 
@@ -4154,19 +4430,25 @@ export type PageAddInitScriptResult = {
 };
 export type PageCloseParams = {
   reason?: string,
+  signal: AbortSignal | undefined,
 };
 export type PageCloseOptions = {
   reason?: string,
 };
 export type PageCloseResult = void;
-export type PageRunBeforeUnloadParams = {};
+export type PageRunBeforeUnloadParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageRunBeforeUnloadOptions = {};
 export type PageRunBeforeUnloadResult = void;
-export type PageClearConsoleMessagesParams = {};
+export type PageClearConsoleMessagesParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageClearConsoleMessagesOptions = {};
 export type PageClearConsoleMessagesResult = void;
 export type PageConsoleMessagesParams = {
   filter?: ConsoleMessagesFilter,
+  signal: AbortSignal | undefined,
 };
 export type PageConsoleMessagesOptions = {
   filter?: ConsoleMessagesFilter,
@@ -4190,6 +4472,7 @@ export type PageEmulateMediaParams = {
   reducedMotion?: 'reduce' | 'no-preference' | 'no-override',
   forcedColors?: 'active' | 'none' | 'no-override',
   contrast?: 'no-preference' | 'more' | 'no-override',
+  signal: AbortSignal | undefined,
 };
 export type PageEmulateMediaOptions = {
   media?: 'screen' | 'print' | 'no-override',
@@ -4201,6 +4484,7 @@ export type PageEmulateMediaOptions = {
 export type PageEmulateMediaResult = void;
 export type PageExposeBindingParams = {
   name: string,
+  signal: AbortSignal | undefined,
 };
 export type PageExposeBindingOptions = {
 
@@ -4211,6 +4495,7 @@ export type PageExposeBindingResult = {
 export type PageGoBackParams = {
   timeout: number,
   waitUntil?: LifecycleEvent,
+  signal: AbortSignal | undefined,
 };
 export type PageGoBackOptions = {
   waitUntil?: LifecycleEvent,
@@ -4221,6 +4506,7 @@ export type PageGoBackResult = {
 export type PageGoForwardParams = {
   timeout: number,
   waitUntil?: LifecycleEvent,
+  signal: AbortSignal | undefined,
 };
 export type PageGoForwardOptions = {
   waitUntil?: LifecycleEvent,
@@ -4228,12 +4514,15 @@ export type PageGoForwardOptions = {
 export type PageGoForwardResult = {
   response?: ResponseChannel,
 };
-export type PageRequestGCParams = {};
+export type PageRequestGCParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageRequestGCOptions = {};
 export type PageRequestGCResult = void;
 export type PageRegisterLocatorHandlerParams = {
   selector: string,
   noWaitAfter?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type PageRegisterLocatorHandlerOptions = {
   noWaitAfter?: boolean,
@@ -4244,6 +4533,7 @@ export type PageRegisterLocatorHandlerResult = {
 export type PageResolveLocatorHandlerNoReplyParams = {
   uid: number,
   remove?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type PageResolveLocatorHandlerNoReplyOptions = {
   remove?: boolean,
@@ -4251,6 +4541,7 @@ export type PageResolveLocatorHandlerNoReplyOptions = {
 export type PageResolveLocatorHandlerNoReplyResult = void;
 export type PageUnregisterLocatorHandlerParams = {
   uid: number,
+  signal: AbortSignal | undefined,
 };
 export type PageUnregisterLocatorHandlerOptions = {
 
@@ -4259,6 +4550,7 @@ export type PageUnregisterLocatorHandlerResult = void;
 export type PageReloadParams = {
   timeout: number,
   waitUntil?: LifecycleEvent,
+  signal: AbortSignal | undefined,
 };
 export type PageReloadOptions = {
   waitUntil?: LifecycleEvent,
@@ -4290,6 +4582,7 @@ export type PageExpectScreenshotParams = {
   }[],
   maskColor?: string,
   style?: string,
+  signal: AbortSignal | undefined,
 };
 export type PageExpectScreenshotOptions = {
   expected?: Binary,
@@ -4341,6 +4634,7 @@ export type PageScreenshotParams = {
   }[],
   maskColor?: string,
   style?: string,
+  signal: AbortSignal | undefined,
 };
 export type PageScreenshotOptions = {
   type?: 'png' | 'jpeg',
@@ -4363,6 +4657,7 @@ export type PageScreenshotResult = {
 };
 export type PageSetExtraHTTPHeadersParams = {
   headers: NameValue[],
+  signal: AbortSignal | undefined,
 };
 export type PageSetExtraHTTPHeadersOptions = {
 
@@ -4375,6 +4670,7 @@ export type PageSetNetworkInterceptionPatternsParams = {
     regexFlags?: string,
     urlPattern?: URLPattern,
   }[],
+  signal: AbortSignal | undefined,
 };
 export type PageSetNetworkInterceptionPatternsOptions = {
 
@@ -4387,6 +4683,7 @@ export type PageSetWebSocketInterceptionPatternsParams = {
     regexFlags?: string,
     urlPattern?: URLPattern,
   }[],
+  signal: AbortSignal | undefined,
 };
 export type PageSetWebSocketInterceptionPatternsOptions = {
 
@@ -4397,6 +4694,7 @@ export type PageSetViewportSizeParams = {
     width: number,
     height: number,
   },
+  signal: AbortSignal | undefined,
 };
 export type PageSetViewportSizeOptions = {
 
@@ -4404,6 +4702,7 @@ export type PageSetViewportSizeOptions = {
 export type PageSetViewportSizeResult = void;
 export type PageKeyboardDownParams = {
   key: string,
+  signal: AbortSignal | undefined,
 };
 export type PageKeyboardDownOptions = {
 
@@ -4411,6 +4710,7 @@ export type PageKeyboardDownOptions = {
 export type PageKeyboardDownResult = void;
 export type PageKeyboardUpParams = {
   key: string,
+  signal: AbortSignal | undefined,
 };
 export type PageKeyboardUpOptions = {
 
@@ -4418,6 +4718,7 @@ export type PageKeyboardUpOptions = {
 export type PageKeyboardUpResult = void;
 export type PageKeyboardInsertTextParams = {
   text: string,
+  signal: AbortSignal | undefined,
 };
 export type PageKeyboardInsertTextOptions = {
 
@@ -4426,6 +4727,7 @@ export type PageKeyboardInsertTextResult = void;
 export type PageKeyboardTypeParams = {
   text: string,
   delay?: number,
+  signal: AbortSignal | undefined,
 };
 export type PageKeyboardTypeOptions = {
   delay?: number,
@@ -4434,6 +4736,7 @@ export type PageKeyboardTypeResult = void;
 export type PageKeyboardPressParams = {
   key: string,
   delay?: number,
+  signal: AbortSignal | undefined,
 };
 export type PageKeyboardPressOptions = {
   delay?: number,
@@ -4443,6 +4746,7 @@ export type PageMouseMoveParams = {
   x: number,
   y: number,
   steps?: number,
+  signal: AbortSignal | undefined,
 };
 export type PageMouseMoveOptions = {
   steps?: number,
@@ -4451,6 +4755,7 @@ export type PageMouseMoveResult = void;
 export type PageMouseDownParams = {
   button?: 'left' | 'right' | 'middle',
   clickCount?: number,
+  signal: AbortSignal | undefined,
 };
 export type PageMouseDownOptions = {
   button?: 'left' | 'right' | 'middle',
@@ -4460,6 +4765,7 @@ export type PageMouseDownResult = void;
 export type PageMouseUpParams = {
   button?: 'left' | 'right' | 'middle',
   clickCount?: number,
+  signal: AbortSignal | undefined,
 };
 export type PageMouseUpOptions = {
   button?: 'left' | 'right' | 'middle',
@@ -4472,6 +4778,7 @@ export type PageMouseClickParams = {
   delay?: number,
   button?: 'left' | 'right' | 'middle',
   clickCount?: number,
+  signal: AbortSignal | undefined,
 };
 export type PageMouseClickOptions = {
   delay?: number,
@@ -4482,6 +4789,7 @@ export type PageMouseClickResult = void;
 export type PageMouseWheelParams = {
   deltaX: number,
   deltaY: number,
+  signal: AbortSignal | undefined,
 };
 export type PageMouseWheelOptions = {
 
@@ -4490,16 +4798,20 @@ export type PageMouseWheelResult = void;
 export type PageTouchscreenTapParams = {
   x: number,
   y: number,
+  signal: AbortSignal | undefined,
 };
 export type PageTouchscreenTapOptions = {
 
 };
 export type PageTouchscreenTapResult = void;
-export type PageClearPageErrorsParams = {};
+export type PageClearPageErrorsParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageClearPageErrorsOptions = {};
 export type PageClearPageErrorsResult = void;
 export type PagePageErrorsParams = {
   filter?: ConsoleMessagesFilter,
+  signal: AbortSignal | undefined,
 };
 export type PagePageErrorsOptions = {
   filter?: ConsoleMessagesFilter,
@@ -4527,6 +4839,7 @@ export type PagePdfParams = {
   },
   tagged?: boolean,
   outline?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type PagePdfOptions = {
   scale?: number,
@@ -4552,7 +4865,9 @@ export type PagePdfOptions = {
 export type PagePdfResult = {
   pdf: Binary,
 };
-export type PageRequestsParams = {};
+export type PageRequestsParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageRequestsOptions = {};
 export type PageRequestsResult = {
   requests: RequestChannel[],
@@ -4560,13 +4875,16 @@ export type PageRequestsResult = {
 export type PageStartJSCoverageParams = {
   resetOnNavigation?: boolean,
   reportAnonymousScripts?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type PageStartJSCoverageOptions = {
   resetOnNavigation?: boolean,
   reportAnonymousScripts?: boolean,
 };
 export type PageStartJSCoverageResult = void;
-export type PageStopJSCoverageParams = {};
+export type PageStopJSCoverageParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageStopJSCoverageOptions = {};
 export type PageStopJSCoverageResult = {
   entries: {
@@ -4586,12 +4904,15 @@ export type PageStopJSCoverageResult = {
 };
 export type PageStartCSSCoverageParams = {
   resetOnNavigation?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type PageStartCSSCoverageOptions = {
   resetOnNavigation?: boolean,
 };
 export type PageStartCSSCoverageResult = void;
-export type PageStopCSSCoverageParams = {};
+export type PageStopCSSCoverageParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageStopCSSCoverageOptions = {};
 export type PageStopCSSCoverageResult = {
   entries: {
@@ -4603,23 +4924,32 @@ export type PageStopCSSCoverageResult = {
     }[],
   }[],
 };
-export type PageBringToFrontParams = {};
+export type PageBringToFrontParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageBringToFrontOptions = {};
 export type PageBringToFrontResult = void;
-export type PagePickLocatorParams = {};
+export type PagePickLocatorParams = {
+  signal: AbortSignal | undefined,
+};
 export type PagePickLocatorOptions = {};
 export type PagePickLocatorResult = {
   selector: string,
 };
-export type PageCancelPickLocatorParams = {};
+export type PageCancelPickLocatorParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageCancelPickLocatorOptions = {};
 export type PageCancelPickLocatorResult = void;
-export type PageHideHighlightParams = {};
+export type PageHideHighlightParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageHideHighlightOptions = {};
 export type PageHideHighlightResult = void;
 export type PageScreencastShowOverlayParams = {
   html: string,
   duration?: number,
+  signal: AbortSignal | undefined,
 };
 export type PageScreencastShowOverlayOptions = {
   duration?: number,
@@ -4629,6 +4959,7 @@ export type PageScreencastShowOverlayResult = {
 };
 export type PageScreencastRemoveOverlayParams = {
   id: string,
+  signal: AbortSignal | undefined,
 };
 export type PageScreencastRemoveOverlayOptions = {
 
@@ -4638,6 +4969,7 @@ export type PageScreencastChapterParams = {
   title: string,
   description?: string,
   duration?: number,
+  signal: AbortSignal | undefined,
 };
 export type PageScreencastChapterOptions = {
   description?: string,
@@ -4646,6 +4978,7 @@ export type PageScreencastChapterOptions = {
 export type PageScreencastChapterResult = void;
 export type PageScreencastSetOverlayVisibleParams = {
   visible: boolean,
+  signal: AbortSignal | undefined,
 };
 export type PageScreencastSetOverlayVisibleOptions = {
 
@@ -4656,6 +4989,7 @@ export type PageScreencastShowActionsParams = {
   position?: 'top-left' | 'top' | 'top-right' | 'bottom-left' | 'bottom' | 'bottom-right',
   fontSize?: number,
   cursor?: 'none' | 'pointer',
+  signal: AbortSignal | undefined,
 };
 export type PageScreencastShowActionsOptions = {
   duration?: number,
@@ -4664,7 +4998,9 @@ export type PageScreencastShowActionsOptions = {
   cursor?: 'none' | 'pointer',
 };
 export type PageScreencastShowActionsResult = void;
-export type PageScreencastHideActionsParams = {};
+export type PageScreencastHideActionsParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageScreencastHideActionsOptions = {};
 export type PageScreencastHideActionsResult = void;
 export type PageScreencastStartParams = {
@@ -4675,6 +5011,7 @@ export type PageScreencastStartParams = {
   quality?: number,
   sendFrames?: boolean,
   record?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type PageScreencastStartOptions = {
   size?: {
@@ -4688,12 +5025,15 @@ export type PageScreencastStartOptions = {
 export type PageScreencastStartResult = {
   artifact?: ArtifactChannel,
 };
-export type PageScreencastStopParams = {};
+export type PageScreencastStopParams = {
+  signal: AbortSignal | undefined,
+};
 export type PageScreencastStopOptions = {};
 export type PageScreencastStopResult = void;
 export type PageUpdateSubscriptionParams = {
   event: 'console' | 'dialog' | 'fileChooser' | 'request' | 'response' | 'requestFinished' | 'requestFailed',
   enabled: boolean,
+  signal: AbortSignal | undefined,
 };
 export type PageUpdateSubscriptionOptions = {
 
@@ -4701,6 +5041,7 @@ export type PageUpdateSubscriptionOptions = {
 export type PageUpdateSubscriptionResult = void;
 export type PageSetDockTileParams = {
   image: Binary,
+  signal: AbortSignal | undefined,
 };
 export type PageSetDockTileOptions = {
 
@@ -4708,6 +5049,7 @@ export type PageSetDockTileOptions = {
 export type PageSetDockTileResult = void;
 export type PageWebStorageItemsParams = {
   kind: 'local' | 'session',
+  signal: AbortSignal | undefined,
 };
 export type PageWebStorageItemsOptions = {
 
@@ -4718,6 +5060,7 @@ export type PageWebStorageItemsResult = {
 export type PageWebStorageGetItemParams = {
   kind: 'local' | 'session',
   name: string,
+  signal: AbortSignal | undefined,
 };
 export type PageWebStorageGetItemOptions = {
 
@@ -4729,6 +5072,7 @@ export type PageWebStorageSetItemParams = {
   kind: 'local' | 'session',
   name: string,
   value: string,
+  signal: AbortSignal | undefined,
 };
 export type PageWebStorageSetItemOptions = {
 
@@ -4737,6 +5081,7 @@ export type PageWebStorageSetItemResult = void;
 export type PageWebStorageRemoveItemParams = {
   kind: 'local' | 'session',
   name: string,
+  signal: AbortSignal | undefined,
 };
 export type PageWebStorageRemoveItemOptions = {
 
@@ -4744,6 +5089,7 @@ export type PageWebStorageRemoveItemOptions = {
 export type PageWebStorageRemoveItemResult = void;
 export type PageWebStorageClearParams = {
   kind: 'local' | 'session',
+  signal: AbortSignal | undefined,
 };
 export type PageWebStorageClearOptions = {
 
@@ -4777,6 +5123,7 @@ export interface RootChannel extends RootEventTarget, Channel {
 }
 export type RootInitializeParams = {
   sdkLanguage: SDKLanguage,
+  signal: AbortSignal | undefined,
 };
 export type RootInitializeOptions = {
 
@@ -4837,6 +5184,7 @@ export type PlaywrightNewRequestParams = {
     origins?: SetOriginStorage[],
   },
   tracesDir?: string,
+  signal: AbortSignal | undefined,
 };
 export type PlaywrightNewRequestOptions = {
   baseURL?: string,
@@ -4892,9 +5240,9 @@ export interface DebugControllerChannel extends DebugControllerEventTarget, Chan
   setReportStateChanged(params: DebugControllerSetReportStateChangedParams, progress?: Progress): Promise<DebugControllerSetReportStateChangedResult>;
   setRecorderMode(params: DebugControllerSetRecorderModeParams, progress?: Progress): Promise<DebugControllerSetRecorderModeResult>;
   highlight(params: DebugControllerHighlightParams, progress?: Progress): Promise<DebugControllerHighlightResult>;
-  hideHighlight(params?: DebugControllerHideHighlightParams, progress?: Progress): Promise<DebugControllerHideHighlightResult>;
-  resume(params?: DebugControllerResumeParams, progress?: Progress): Promise<DebugControllerResumeResult>;
-  kill(params?: DebugControllerKillParams, progress?: Progress): Promise<DebugControllerKillResult>;
+  hideHighlight(params: DebugControllerHideHighlightParams, progress?: Progress): Promise<DebugControllerHideHighlightResult>;
+  resume(params: DebugControllerResumeParams, progress?: Progress): Promise<DebugControllerResumeResult>;
+  kill(params: DebugControllerKillParams, progress?: Progress): Promise<DebugControllerKillResult>;
 }
 export type DebugControllerInspectRequestedEvent = {
   selector: string,
@@ -4919,6 +5267,7 @@ export type DebugControllerPausedEvent = {
 export type DebugControllerInitializeParams = {
   codegenId: string,
   sdkLanguage: SDKLanguage,
+  signal: AbortSignal | undefined,
 };
 export type DebugControllerInitializeOptions = {
 
@@ -4926,6 +5275,7 @@ export type DebugControllerInitializeOptions = {
 export type DebugControllerInitializeResult = void;
 export type DebugControllerSetReportStateChangedParams = {
   enabled: boolean,
+  signal: AbortSignal | undefined,
 };
 export type DebugControllerSetReportStateChangedOptions = {
 
@@ -4935,6 +5285,7 @@ export type DebugControllerSetRecorderModeParams = {
   mode: 'inspecting' | 'recording' | 'none',
   testIdAttributeName?: string,
   generateAutoExpect?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type DebugControllerSetRecorderModeOptions = {
   testIdAttributeName?: string,
@@ -4944,19 +5295,26 @@ export type DebugControllerSetRecorderModeResult = void;
 export type DebugControllerHighlightParams = {
   selector?: string,
   ariaTemplate?: string,
+  signal: AbortSignal | undefined,
 };
 export type DebugControllerHighlightOptions = {
   selector?: string,
   ariaTemplate?: string,
 };
 export type DebugControllerHighlightResult = void;
-export type DebugControllerHideHighlightParams = {};
+export type DebugControllerHideHighlightParams = {
+  signal: AbortSignal | undefined,
+};
 export type DebugControllerHideHighlightOptions = {};
 export type DebugControllerHideHighlightResult = void;
-export type DebugControllerResumeParams = {};
+export type DebugControllerResumeParams = {
+  signal: AbortSignal | undefined,
+};
 export type DebugControllerResumeOptions = {};
 export type DebugControllerResumeResult = void;
-export type DebugControllerKillParams = {};
+export type DebugControllerKillParams = {
+  signal: AbortSignal | undefined,
+};
 export type DebugControllerKillOptions = {};
 export type DebugControllerKillResult = void;
 
@@ -4999,6 +5357,7 @@ export type SocksSupportSocksConnectedParams = {
   uid: string,
   host: string,
   port: number,
+  signal: AbortSignal | undefined,
 };
 export type SocksSupportSocksConnectedOptions = {
 
@@ -5007,6 +5366,7 @@ export type SocksSupportSocksConnectedResult = void;
 export type SocksSupportSocksFailedParams = {
   uid: string,
   errorCode: string,
+  signal: AbortSignal | undefined,
 };
 export type SocksSupportSocksFailedOptions = {
 
@@ -5015,6 +5375,7 @@ export type SocksSupportSocksFailedResult = void;
 export type SocksSupportSocksDataParams = {
   uid: string,
   data: Binary,
+  signal: AbortSignal | undefined,
 };
 export type SocksSupportSocksDataOptions = {
 
@@ -5023,6 +5384,7 @@ export type SocksSupportSocksDataResult = void;
 export type SocksSupportSocksErrorParams = {
   uid: string,
   error: string,
+  signal: AbortSignal | undefined,
 };
 export type SocksSupportSocksErrorOptions = {
 
@@ -5030,6 +5392,7 @@ export type SocksSupportSocksErrorOptions = {
 export type SocksSupportSocksErrorResult = void;
 export type SocksSupportSocksEndParams = {
   uid: string,
+  signal: AbortSignal | undefined,
 };
 export type SocksSupportSocksEndOptions = {
 
@@ -5051,7 +5414,7 @@ export interface JsonPipeEventTarget {
 export interface JsonPipeChannel extends JsonPipeEventTarget, Channel {
   _type_JsonPipe: boolean;
   send(params: JsonPipeSendParams, progress?: Progress): Promise<JsonPipeSendResult>;
-  close(params?: JsonPipeCloseParams, progress?: Progress): Promise<JsonPipeCloseResult>;
+  close(params: JsonPipeCloseParams, progress?: Progress): Promise<JsonPipeCloseResult>;
 }
 export type JsonPipeMessageEvent = {
   message: any,
@@ -5061,12 +5424,15 @@ export type JsonPipeClosedEvent = {
 };
 export type JsonPipeSendParams = {
   message: any,
+  signal: AbortSignal | undefined,
 };
 export type JsonPipeSendOptions = {
 
 };
 export type JsonPipeSendResult = void;
-export type JsonPipeCloseParams = {};
+export type JsonPipeCloseParams = {
+  signal: AbortSignal | undefined,
+};
 export type JsonPipeCloseOptions = {};
 export type JsonPipeCloseResult = void;
 
@@ -5171,7 +5537,7 @@ export interface CDPSessionEventTarget {
 export interface CDPSessionChannel extends CDPSessionEventTarget, Channel {
   _type_CDPSession: boolean;
   send(params: CDPSessionSendParams, progress?: Progress): Promise<CDPSessionSendResult>;
-  detach(params?: CDPSessionDetachParams, progress?: Progress): Promise<CDPSessionDetachResult>;
+  detach(params: CDPSessionDetachParams, progress?: Progress): Promise<CDPSessionDetachResult>;
 }
 export type CDPSessionEventEvent = {
   method: string,
@@ -5181,6 +5547,7 @@ export type CDPSessionCloseEvent = {};
 export type CDPSessionSendParams = {
   method: string,
   params?: any,
+  signal: AbortSignal | undefined,
 };
 export type CDPSessionSendOptions = {
   params?: any,
@@ -5188,7 +5555,9 @@ export type CDPSessionSendOptions = {
 export type CDPSessionSendResult = {
   result: any,
 };
-export type CDPSessionDetachParams = {};
+export type CDPSessionDetachParams = {
+  signal: AbortSignal | undefined,
+};
 export type CDPSessionDetachOptions = {};
 export type CDPSessionDetachResult = void;
 
@@ -5212,6 +5581,7 @@ export interface BindingCallChannel extends BindingCallEventTarget, Channel {
 }
 export type BindingCallRejectParams = {
   error: SerializedError,
+  signal: AbortSignal | undefined,
 };
 export type BindingCallRejectOptions = {
 
@@ -5219,6 +5589,7 @@ export type BindingCallRejectOptions = {
 export type BindingCallRejectResult = void;
 export type BindingCallResolveParams = {
   result: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type BindingCallResolveOptions = {
 
@@ -5235,9 +5606,9 @@ export interface DebuggerEventTarget {
 }
 export interface DebuggerChannel extends DebuggerEventTarget, Channel {
   _type_Debugger: boolean;
-  requestPause(params?: DebuggerRequestPauseParams, progress?: Progress): Promise<DebuggerRequestPauseResult>;
-  resume(params?: DebuggerResumeParams, progress?: Progress): Promise<DebuggerResumeResult>;
-  next(params?: DebuggerNextParams, progress?: Progress): Promise<DebuggerNextResult>;
+  requestPause(params: DebuggerRequestPauseParams, progress?: Progress): Promise<DebuggerRequestPauseResult>;
+  resume(params: DebuggerResumeParams, progress?: Progress): Promise<DebuggerResumeResult>;
+  next(params: DebuggerNextParams, progress?: Progress): Promise<DebuggerNextResult>;
   runTo(params: DebuggerRunToParams, progress?: Progress): Promise<DebuggerRunToResult>;
 }
 export type DebuggerPausedStateChangedEvent = {
@@ -5251,13 +5622,19 @@ export type DebuggerPausedStateChangedEvent = {
     stack?: string,
   },
 };
-export type DebuggerRequestPauseParams = {};
+export type DebuggerRequestPauseParams = {
+  signal: AbortSignal | undefined,
+};
 export type DebuggerRequestPauseOptions = {};
 export type DebuggerRequestPauseResult = void;
-export type DebuggerResumeParams = {};
+export type DebuggerResumeParams = {
+  signal: AbortSignal | undefined,
+};
 export type DebuggerResumeOptions = {};
 export type DebuggerResumeResult = void;
-export type DebuggerNextParams = {};
+export type DebuggerNextParams = {
+  signal: AbortSignal | undefined,
+};
 export type DebuggerNextOptions = {};
 export type DebuggerNextResult = void;
 export type DebuggerRunToParams = {
@@ -5266,6 +5643,7 @@ export type DebuggerRunToParams = {
     line?: number,
     column?: number,
   },
+  signal: AbortSignal | undefined,
 };
 export type DebuggerRunToOptions = {
 
@@ -5288,16 +5666,19 @@ export interface DialogEventTarget {
 export interface DialogChannel extends DialogEventTarget, Channel {
   _type_Dialog: boolean;
   accept(params: DialogAcceptParams, progress?: Progress): Promise<DialogAcceptResult>;
-  dismiss(params?: DialogDismissParams, progress?: Progress): Promise<DialogDismissResult>;
+  dismiss(params: DialogDismissParams, progress?: Progress): Promise<DialogDismissResult>;
 }
 export type DialogAcceptParams = {
   promptText?: string,
+  signal: AbortSignal | undefined,
 };
 export type DialogAcceptOptions = {
   promptText?: string,
 };
 export type DialogAcceptResult = void;
-export type DialogDismissParams = {};
+export type DialogDismissParams = {
+  signal: AbortSignal | undefined,
+};
 export type DialogDismissOptions = {};
 export type DialogDismissResult = void;
 
@@ -5401,9 +5782,9 @@ export interface TracingChannel extends TracingEventTarget, Channel {
   tracingStart(params: TracingTracingStartParams, progress?: Progress): Promise<TracingTracingStartResult>;
   tracingStartChunk(params: TracingTracingStartChunkParams, progress?: Progress): Promise<TracingTracingStartChunkResult>;
   tracingGroup(params: TracingTracingGroupParams, progress?: Progress): Promise<TracingTracingGroupResult>;
-  tracingGroupEnd(params?: TracingTracingGroupEndParams, progress?: Progress): Promise<TracingTracingGroupEndResult>;
+  tracingGroupEnd(params: TracingTracingGroupEndParams, progress?: Progress): Promise<TracingTracingGroupEndResult>;
   tracingStopChunk(params: TracingTracingStopChunkParams, progress?: Progress): Promise<TracingTracingStopChunkResult>;
-  tracingStop(params?: TracingTracingStopParams, progress?: Progress): Promise<TracingTracingStopResult>;
+  tracingStop(params: TracingTracingStopParams, progress?: Progress): Promise<TracingTracingStopResult>;
   harStart(params: TracingHarStartParams, progress?: Progress): Promise<TracingHarStartResult>;
   harExport(params: TracingHarExportParams, progress?: Progress): Promise<TracingHarExportResult>;
 }
@@ -5412,6 +5793,7 @@ export type TracingTracingStartParams = {
   snapshots?: boolean,
   screenshots?: boolean,
   live?: boolean,
+  signal: AbortSignal | undefined,
 };
 export type TracingTracingStartOptions = {
   name?: string,
@@ -5423,6 +5805,7 @@ export type TracingTracingStartResult = void;
 export type TracingTracingStartChunkParams = {
   name?: string,
   title?: string,
+  signal: AbortSignal | undefined,
 };
 export type TracingTracingStartChunkOptions = {
   name?: string,
@@ -5438,6 +5821,7 @@ export type TracingTracingGroupParams = {
     line?: number,
     column?: number,
   },
+  signal: AbortSignal | undefined,
 };
 export type TracingTracingGroupOptions = {
   location?: {
@@ -5447,11 +5831,14 @@ export type TracingTracingGroupOptions = {
   },
 };
 export type TracingTracingGroupResult = void;
-export type TracingTracingGroupEndParams = {};
+export type TracingTracingGroupEndParams = {
+  signal: AbortSignal | undefined,
+};
 export type TracingTracingGroupEndOptions = {};
 export type TracingTracingGroupEndResult = void;
 export type TracingTracingStopChunkParams = {
   mode: 'archive' | 'discard' | 'entries',
+  signal: AbortSignal | undefined,
 };
 export type TracingTracingStopChunkOptions = {
 
@@ -5460,12 +5847,15 @@ export type TracingTracingStopChunkResult = {
   artifact?: ArtifactChannel,
   entries?: NameValue[],
 };
-export type TracingTracingStopParams = {};
+export type TracingTracingStopParams = {
+  signal: AbortSignal | undefined,
+};
 export type TracingTracingStopOptions = {};
 export type TracingTracingStopResult = void;
 export type TracingHarStartParams = {
   page?: PageChannel,
   options: RecordHarOptions,
+  signal: AbortSignal | undefined,
 };
 export type TracingHarStartOptions = {
   page?: PageChannel,
@@ -5476,6 +5866,7 @@ export type TracingHarStartResult = {
 export type TracingHarExportParams = {
   harId?: string,
   mode: 'archive' | 'entries',
+  signal: AbortSignal | undefined,
 };
 export type TracingHarExportOptions = {
   harId?: string,
@@ -5517,6 +5908,7 @@ export type WorkerConsoleEvent = {
 export type WorkerCloseEvent = {};
 export type WorkerDisconnectParams = {
   reason?: string,
+  signal: AbortSignal | undefined,
 };
 export type WorkerDisconnectOptions = {
   reason?: string,
@@ -5526,6 +5918,7 @@ export type WorkerEvaluateExpressionParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type WorkerEvaluateExpressionOptions = {
   isFunction?: boolean,
@@ -5537,6 +5930,7 @@ export type WorkerEvaluateExpressionHandleParams = {
   expression: string,
   isFunction?: boolean,
   arg: SerializedArgument,
+  signal: AbortSignal | undefined,
 };
 export type WorkerEvaluateExpressionHandleOptions = {
   isFunction?: boolean,
@@ -5547,6 +5941,7 @@ export type WorkerEvaluateExpressionHandleResult = {
 export type WorkerUpdateSubscriptionParams = {
   event: 'console',
   enabled: boolean,
+  signal: AbortSignal | undefined,
 };
 export type WorkerUpdateSubscriptionOptions = {
 

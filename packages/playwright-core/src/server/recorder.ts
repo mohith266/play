@@ -47,7 +47,7 @@ import type { RegisteredListener } from '@utils/eventsHelper';
 const recorderSymbol = Symbol('recorderSymbol');
 
 type BindingSource = { frame: Frame, page: Page };
-type RecorderParams = channels.BrowserContextEnableRecorderParams & { hideToolbar?: boolean };
+type RecorderParams = Omit<channels.BrowserContextEnableRecorderParams, 'signal'> & { hideToolbar?: boolean };
 
 export const RecorderEvent = {
   PausedStateChanged: 'pausedStateChanged',

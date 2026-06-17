@@ -34,7 +34,7 @@ export class DisposableObject<T extends channels.DisposableChannel = channels.Di
 
   async dispose() {
     try {
-      await this._channel.dispose();
+      await this._channel.dispose({ signal: undefined });
     } catch (e) {
       if (isTargetClosedError(e))
         return;

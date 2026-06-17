@@ -73,6 +73,7 @@ export class BrowserType extends ChannelOwner<channels.BrowserTypeChannel> imple
       ignoreAllDefaultArgs: !!options.ignoreDefaultArgs && !Array.isArray(options.ignoreDefaultArgs),
       env: options.env ? envObjectToArray(options.env) : undefined,
       timeout: new TimeoutSettings(this._platform).launchTimeout(options),
+      signal: options.signal,
     };
     return await this._wrapApiCall(async () => {
       const browser = Browser.from((await this._channel.launch(launchOptions)).browser);
@@ -106,6 +107,7 @@ export class BrowserType extends ChannelOwner<channels.BrowserTypeChannel> imple
       channel: options.channel,
       userDataDir: (this._platform.path().isAbsolute(userDataDir) || !userDataDir) ? userDataDir : this._platform.path().resolve(userDataDir),
       timeout: new TimeoutSettings(this._platform).launchTimeout(options),
+      signal: options.signal,
     };
     const context = await this._wrapApiCall(async () => {
       const result = await this._channel.launchPersistentContext(persistentParams);
@@ -170,6 +172,7 @@ export class BrowserType extends ChannelOwner<channels.BrowserTypeChannel> imple
       isLocal: params.isLocal,
       noDefaults: params.noDefaults,
       artifactsDir: params.artifactsDir,
+      signal: undefined,
     });
     return await this._browserFromConnectResult(result);
   }
@@ -188,6 +191,7 @@ export class BrowserType extends ChannelOwner<channels.BrowserTypeChannel> imple
     const result = await this._channel.connectToWorker({
       endpoint,
       timeout: new TimeoutSettings(this._platform).timeout(options),
+      signal: undefined,
     });
     return Worker.from(result.worker);
   }

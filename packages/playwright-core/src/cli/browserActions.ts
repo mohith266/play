@@ -255,6 +255,7 @@ export async function codegen(options: Options & { target: string, output?: stri
     testIdAttributeName,
     outputFile: outputFile ? path.resolve(outputFile) : undefined,
     handleSIGINT: false,
+    signal: undefined,
   });
   await openPage(context, url);
   donePromise.resolve();

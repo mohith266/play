@@ -33,7 +33,7 @@ async function filesExceedUploadLimit(files: string[]) {
   return sizes.reduce((total, size) => total + size, 0) >= fileUploadSizeLimit;
 }
 
-export async function prepareFilesForUpload(frame: Frame, params: Omit<channels.ElementHandleSetInputFilesParams, 'timeout'>): Promise<InputFilesItems> {
+export async function prepareFilesForUpload(frame: Frame, params: Omit<channels.ElementHandleSetInputFilesParams, 'timeout' | 'signal'>): Promise<InputFilesItems> {
   const { payloads, streams, directoryStream } = params;
   let { localPaths, localDirectory } = params;
   if (localPaths && !frame.attribution.playwright.options.isClientCollocatedWithServer)

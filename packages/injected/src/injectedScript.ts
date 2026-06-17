@@ -46,7 +46,7 @@ import type { ElementText, TextMatcher } from './selectorUtils';
 import type { Builtins } from './utilityScript';
 
 
-export type FrameExpectParams = Omit<channels.FrameExpectParams, 'expectedValue' | 'timeout'> & {
+export type FrameExpectParams = Omit<channels.FrameExpectParams, 'expectedValue' | 'timeout' | 'signal'> & {
   expectedValue?: any;
 };
 

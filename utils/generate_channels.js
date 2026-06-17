@@ -109,6 +109,13 @@ function objectType(props, indent, onlyOptional = false) {
   return { ts: `{\n${inner.ts}\n${indent}}`, scheme: `tObject({\n${inner.scheme}\n${indent}})` };
 }
 
+function addSignalToParamsType(ts) {
+  const signalField = '  signal: AbortSignal | undefined,';
+  if (ts === '{}')
+    return `{\n${signalField}\n}`;
+  return ts.replace(/\n}$/, `\n${signalField}\n}`);
+}
+
 const channels_ts = [
 `/**
  * Copyright (c) Microsoft Corporation.
@@ -328,7 +335,7 @@ for (const [name, item] of Object.entries(protocol)) {
       const parameters = objectType(method.parameters || {}, '');
       const paramsName = `${channelName}${titleCase(methodName)}Params`;
       const optionsName = `${channelName}${titleCase(methodName)}Options`;
-      ts_types.set(paramsName, parameters.ts);
+      ts_types.set(paramsName, addSignalToParamsType(parameters.ts));
       ts_types.set(optionsName, objectType(method.parameters || {}, '', true).ts);
       addScheme(paramsName, method.parameters ? parameters.scheme : `tOptional(tObject({}))`);
       for (const derived of derivedClasses.get(channelName) || [])
@@ -350,7 +357,7 @@ for (const [name, item] of Object.entries(protocol)) {
           addScheme(`${derived}${titleCase(methodName)}ErrorDetails`, `tType('${errorDetailsName}')`);
       }
 
-      channels_ts.push(`  ${methodName}(params${method.parameters ? '' : '?'}: ${paramsName}, progress?: Progress): Promise<${resultName}>;`);
+      channels_ts.push(`  ${methodName}(params: ${paramsName}, progress?: Progress): Promise<${resultName}>;`);
     }
 
     channels_ts.push(`}`);
