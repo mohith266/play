@@ -27,24 +27,23 @@ RUN apt-get update && \
     adduser pwuser
 
 # === BAKE BROWSERS INTO IMAGE ===
+# Browsers are split into separate layers to enable parallel pulls.
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
 # 1. Add tip-of-tree Playwright package to install its browsers.
 #    The package should be built beforehand from tip-of-tree Playwright.
 COPY ./playwright-core.tar.gz /tmp/playwright-core.tar.gz
+COPY ./install_browsers.sh /tmp/install_browsers.sh
 
-# 2. Bake in browsers & deps.
-#    Browsers will be downloaded in `/ms-playwright`.
-#    Note: make sure to set 777 to the registry so that any user can access
-#    registry.
-RUN mkdir /ms-playwright && \
-    mkdir /ms-playwright-agent && \
-    cd /ms-playwright-agent && npm init -y && \
-    npm i /tmp/playwright-core.tar.gz && \
-    npm exec --no -- playwright-core mark-docker-image "${DOCKER_IMAGE_NAME_TEMPLATE}" && \
-    npm exec --no -- playwright-core install --with-deps && rm -rf /var/lib/apt/lists/* && \
-    rm /tmp/playwright-core.tar.gz && \
-    rm -rf /ms-playwright-agent && \
-    rm -rf ~/.npm/ && \
-    chmod -R 777 /ms-playwright
+# 2. Set up playwright-core and install all system dependencies in one layer.
+RUN /tmp/install_browsers.sh install-deps
+
+# 3. Install each browser binary in its own layer for parallel pulling.
+# Note: installing chromium also installs chromium-headless-shell and ffmpeg.
+RUN /tmp/install_browsers.sh chromium
+
+RUN /tmp/install_browsers.sh firefox
+
+RUN /tmp/install_browsers.sh webkit && \
+    /tmp/install_browsers.sh cleanup
