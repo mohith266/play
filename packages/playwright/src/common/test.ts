@@ -14,8 +14,10 @@
  * limitations under the License.
  */
 
+import { captureRawStack } from '@isomorphic/stackTrace';
 import { rootTestType } from './testType';
 import { computeTestCaseOutcome } from '../isomorphic/teleReceiver';
+import { filteredStackTrace } from '../util';
 
 import type { FixturesWithLocation, FullProjectInternal } from './config';
 import type { FixturePool } from './fixtures';
@@ -58,6 +60,9 @@ export class Suite extends Base {
   _parallelMode: 'none' | 'default' | 'serial' | 'parallel' = 'none';
   _fullProject: FullProjectInternal | undefined;
   _fileId: string | undefined;
+  // Set on the root suite for the duration of Reporter.preprocessSuite(), gating
+  // the disposition methods (skip/fixme/fail/exclude) to that phase only.
+  _preprocessing = false;
   readonly _type: 'root' | 'project' | 'file' | 'describe';
 
   constructor(title: string, type: 'root' | 'project' | 'file' | 'describe') {
@@ -94,6 +99,14 @@ export class Suite extends Base {
   _prependSuite(suite: Suite) {
     suite.parent = this;
     this._entries.unshift(suite);
+  }
+
+  _detach(child: Suite | TestCase) {
+    const idx = this._entries.indexOf(child);
+    if (idx !== -1)
+      this._entries.splice(idx, 1);
+    if (this._entries.length === 0)
+      this.parent?._detach(this);
   }
 
   allTests(): TestCase[] {
@@ -252,6 +265,34 @@ export class Suite extends Base {
   project(): FullProject | undefined {
     return this._fullProject?.project || this.parent?.project();
   }
+
+  skip(reason?: string): void {
+    for (const entry of this.entries())
+      entry.skip(reason);
+  }
+
+  fixme(reason?: string): void {
+    for (const entry of this.entries())
+      entry.fixme(reason);
+  }
+
+  fail(reason?: string): void {
+    for (const entry of this.entries())
+      entry.fail(reason);
+  }
+
+  exclude(): void {
+    if (!this._rootSuite()._preprocessing)
+      throw new Error(`Suite.exclude() can only be called from Reporter.preprocessSuite().`);
+    if (this.parent)
+      this.parent._detach(this);
+    else
+      this._entries = [];
+  }
+
+  _rootSuite(): Suite {
+    return this.parent?._rootSuite() ?? this;
+  }
 }
 
 export class TestCase extends Base implements reporterTypes.TestCase {
@@ -275,6 +316,7 @@ export class TestCase extends Base implements reporterTypes.TestCase {
   _projectId = '';
   // Explicitly declared tags that are not a part of the title.
   _tags: string[] = [];
+  _planAnnotations: TestAnnotation[] = [];
 
   constructor(title: string, fn: Function, testType: TestTypeImpl, location: Location) {
     super(title);
@@ -307,6 +349,44 @@ export class TestCase extends Base implements reporterTypes.TestCase {
       ...titleTags,
       ...this._tags,
     ];
+  }
+
+  skip(reason?: string): void {
+    if (!this._rootSuite()._preprocessing)
+      throw new Error(`TestCase.skip() can only be called from Reporter.preprocessSuite().`);
+    const annotation: TestAnnotation = { type: 'skip', description: reason, location: captureCallerLocation() };
+    this.annotations.push(annotation);
+    this._planAnnotations.push(annotation);
+    this.expectedStatus = 'skipped';
+  }
+
+  fixme(reason?: string): void {
+    if (!this._rootSuite()._preprocessing)
+      throw new Error(`TestCase.fixme() can only be called from Reporter.preprocessSuite().`);
+    const annotation: TestAnnotation = { type: 'fixme', description: reason, location: captureCallerLocation() };
+    this.annotations.push(annotation);
+    this._planAnnotations.push(annotation);
+    this.expectedStatus = 'skipped';
+  }
+
+  fail(reason?: string): void {
+    if (!this._rootSuite()._preprocessing)
+      throw new Error(`TestCase.fail() can only be called from Reporter.preprocessSuite().`);
+    const annotation: TestAnnotation = { type: 'fail', description: reason, location: captureCallerLocation() };
+    this.annotations.push(annotation);
+    this._planAnnotations.push(annotation);
+    if (this.expectedStatus !== 'skipped')
+      this.expectedStatus = 'failed';
+  }
+
+  exclude(): void {
+    if (!this._rootSuite()._preprocessing)
+      throw new Error(`TestCase.exclude() can only be called from Reporter.preprocessSuite().`);
+    this.parent._detach(this);
+  }
+
+  _rootSuite(): Suite {
+    return this.parent._rootSuite();
   }
 
   _serialize(): any {
@@ -383,4 +463,11 @@ export class TestCase extends Base implements reporterTypes.TestCase {
     path.push(...this._tags);
     return path.join(' ');
   }
+}
+
+function captureCallerLocation(): Location | undefined {
+  const frame = filteredStackTrace(captureRawStack())[0];
+  if (!frame?.file)
+    return undefined;
+  return { file: frame.file, line: frame.line ?? 0, column: frame.column ?? 0 };
 }
